@@ -1,18 +1,18 @@
 # Bastion Marketing — niche landing pages
 
-One landing page per industry, each on its own subdomain, all built from the same template.
+One landing page per industry, each at its own path (`/dental/`, `/roofing/`, ...), all built from the same template.
 
 | Page | Live address (after deploy) | Local preview |
 |---|---|---|
-| Universal | bastionmarketing.com | http://localhost:5178 |
-| Dental | dental.bastionmarketing.com | http://dental.localhost:5178 |
-| Roofing | roofing.bastionmarketing.com | http://roofing.localhost:5178 |
-| Pest control | pest-control.bastionmarketing.com | http://pest-control.localhost:5178 |
-| Solar | solar.bastionmarketing.com | http://solar.localhost:5178 |
-| Med spa | medspa.bastionmarketing.com | http://medspa.localhost:5178 |
+| Universal | bastionmarketing.com/ | http://localhost:5178/ |
+| Dental | bastionmarketing.com/dental/ | http://localhost:5178/dental/ |
+| Roofing | bastionmarketing.com/roofing/ | http://localhost:5178/roofing/ |
+| Pest control | bastionmarketing.com/pest-control/ | http://localhost:5178/pest-control/ |
+| Solar | bastionmarketing.com/solar/ | http://localhost:5178/solar/ |
+| Med spa | bastionmarketing.com/medspa/ | http://localhost:5178/medspa/ |
 
 Every page has the same sections: **slider (3 niche photos) → VSL → testimonials → pricing → booking form**.
-The universal page also has an "Pick your industry" grid linking to each subdomain.
+The universal page also has an "Pick your industry" grid linking to each landing page.
 
 ## Files
 
@@ -21,7 +21,7 @@ site.json            brand, domain, email, phone, form endpoint, list of pages
 niches/<name>.json   all text, photos, video, testimonials and prices for one page
 shared/              styles, scripts and logo used by every page
 build.py             turns the JSON files into the finished pages
-serve.py             local preview with real subdomains
+serve.py             local preview server for dist/
 dist/                the finished sites (generated, don't edit by hand)
 ```
 
@@ -44,8 +44,8 @@ dist/                the finished sites (generated, don't edit by hand)
 3. Run `python3 build.py`. It appears on `hvac.<domain>`, in the footers and in the industry grid.
 
 ## Deploy
-**Option A — one Netlify site (easiest):** deploy the whole `dist/` folder as one Netlify site, add your domain and each subdomain (`dental.yourdomain.com`, ...) under Domain management. The generated `dist/_redirects` file sends each subdomain to its own folder.
+`dist/` is a plain static site: the main page is `dist/index.html` and each landing page is `dist/<slug>/index.html`. All links are relative, so it works on any static host (Netlify, Cloudflare Pages, GitHub Pages, Vercel) at the domain root or in a sub-folder.
 
-**Option B — one site per subdomain:** on Netlify, Vercel or Cloudflare Pages, create one project per folder (`dist/dental`, `dist/roofing`, ...) and attach the matching subdomain. Each folder is self-contained.
+On Netlify or Cloudflare Pages, connect the GitHub repo with base directory `sites`, build command `python3 build.py` and publish directory `sites/dist`. Every push then redeploys automatically.
 
 Links between pages adjust to whatever domain they're served from, so the same build works locally and live.

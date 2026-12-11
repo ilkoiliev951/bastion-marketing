@@ -5,25 +5,6 @@
 
   if (window.lucide) window.lucide.createIcons();
 
-  /* ---------- Links between subdomains ----------
-     Each niche lives on its own subdomain (dental.example.com).
-     Links carry data-site="dental" (or "root") and are rewritten for the
-     domain the page is actually served from, so the same build works on
-     localhost (dental.localhost:5178) and on the live domain. */
-  const SITES = (document.body.dataset.sites || "").split(",").filter(Boolean);
-  const host = location.hostname;
-  const labels = host.split(".");
-  const rootHost = SITES.includes(labels[0]) || labels[0] === "www" ? labels.slice(1).join(".") : host;
-  const isLocalFile = location.protocol === "file:";
-  if (!isLocalFile && rootHost) {
-    const port = location.port ? ":" + location.port : "";
-    $$("a[data-site]").forEach((a) => {
-      const site = a.dataset.site;
-      const hash = a.getAttribute("href").split("#")[1];
-      a.href = `${location.protocol}//${site === "root" ? "" : site + "."}${rootHost}${port}/${hash ? "#" + hash : ""}`;
-    });
-  }
-
   /* ---------- Header + mobile menu ---------- */
   const header = $(".header");
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);

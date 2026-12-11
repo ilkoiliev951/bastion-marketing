@@ -1,7 +1,0 @@
-https://dental.bastionmarketing.com/*  /dental/:splat  200!
-https://roofing.bastionmarketing.com/*  /roofing/:splat  200!
-https://pest-control.bastionmarketing.com/*  /pest-control/:splat  200!
-https://solar.bastionmarketing.com/*  /solar/:splat  200!
-https://medspa.bastionmarketing.com/*  /medspa/:splat  200!
-https://www.bastionmarketing.com/*  https://bastionmarketing.com/:splat  301!
-https://bastionmarketing.com/*  /root/:splat  200!

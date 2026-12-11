@@ -4,7 +4,7 @@ Everything for the Bastion Marketing agency in one place.
 
 | Folder | What it is |
 | --- | --- |
-| `sites/` | The niche landing pages (root, dental, roofing, pest control, solar, med spa). See `sites/README.md`. |
+| `sites/` | The niche landing pages: `/` plus `/dental/`, `/roofing/`, `/pest-control/`, `/solar/`, `/medspa/`. See `sites/README.md`. |
 | `home-services-agency/` | The first single-page agency site (plain HTML/CSS/JS). |
 | `logo/` | Logo concepts, favicon and previews. |
 | `banners/` | Ad banners in five sizes, with the HTML and scripts that render them. |
@@ -17,4 +17,4 @@ Run the landing pages locally:
 cd sites && python3 build.py && python3 serve.py 5178
 ```
 
-Then open http://localhost:5178 or http://dental.localhost:5178 etc.
+Then open http://localhost:5178/ or http://localhost:5178/dental/ etc.

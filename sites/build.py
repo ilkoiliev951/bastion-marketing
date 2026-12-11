@@ -3,8 +3,8 @@
 
 Reads   site.json            (brand, domain, contact details, form endpoint)
         niches/<slug>.json   (one file per landing page)
-Writes  dist/<slug>/         (one self-contained folder per subdomain)
-        dist/_redirects      (subdomain routing if you host everything as one Netlify site)
+Writes  dist/index.html      (main page, served at /)
+        dist/<slug>/         (one self-contained folder per landing page, served at /<slug>/)
 
 Usage:  python3 build.py
 """
@@ -47,11 +47,19 @@ STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
 
 
-def site_link(slug, site, hash_=""):
-    """Production URL for a page; site.js rewrites it for the host actually serving the page."""
-    domain = site["domain"]
-    host = domain if slug == "root" else f"{slug}.{domain}"
-    return f'https://{host}/{"#" + hash_ if hash_ else ""}'
+def page_path(slug):
+    """Where a page lives: the main page at /, every niche at /<slug>/."""
+    return "" if slug == "root" else f"{slug}/"
+
+
+def site_link(slug, current):
+    """Relative link from page `current` to page `slug` (works on any host or sub-folder)."""
+    up = "" if current == "root" else "../"
+    return (up + page_path(slug)) or "./"
+
+
+def canonical_url(slug, site):
+    return f'https://{site["domain"]}/{page_path(slug)}'
 
 
 # ---------------------------------------------------------------- sections
@@ -139,7 +147,7 @@ def render_industries(n, niches, site):
             continue
         s = other["slides"][0]
         cards.append(f"""
-          <a class="industry reveal" data-niche="{other["slug"]}" href="{site_link(other["slug"], site)}" data-site="{other["slug"]}">
+          <a class="industry reveal" data-niche="{other["slug"]}" href="{site_link(other["slug"], "root")}">
             <img src="{img(s["image"], 700)}" alt="{e(s["alt"])}" loading="lazy">
             <h3>{e(other["label"])}</h3>
             <span>See how we help {icon("arrow-up-right")}</span>
@@ -297,7 +305,7 @@ def render_footer(n, niches, site):
     for other in niches:
         label = "All industries" if other["slug"] == "root" else other["label"]
         current = ' aria-current="page"' if other["slug"] == n["slug"] else ""
-        links.append(f'<a href="{site_link(other["slug"], site)}" data-site="{other["slug"]}"{current}>{e(label)}</a>')
+        links.append(f'<a href="{site_link(other["slug"], n["slug"])}"{current}>{e(label)}</a>')
     return f"""
   <footer class="footer">
     <div class="container footer__grid">
@@ -324,8 +332,7 @@ def render_footer(n, niches, site):
 
 
 def render_page(n, niches, site):
-    sites = ",".join(x["slug"] for x in niches if x["slug"] != "root")
-    canonical = site_link(n["slug"], site)
+    canonical = canonical_url(n["slug"], site)
     og = img(n["slides"][0]["image"], 1200)
     return f"""<!DOCTYPE html>
 <html lang="en" data-niche="{n["slug"]}">
@@ -347,7 +354,7 @@ def render_page(n, niches, site):
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-niche="{n["slug"]}" data-sites="{sites}">
+<body data-niche="{n["slug"]}">
 {render_header(n, site)}
   <main>
 {render_slider(n)}
@@ -399,17 +406,12 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     for n in niches:
-        out = DIST / n["slug"]
+        out = DIST / page_path(n["slug"])
         shutil.copytree(SHARED, out / "assets")
         tint_logos(n["slug"], out / "assets" / "img")
         (out / "index.html").write_text(render_page(n, niches, site), encoding="utf-8")
-        print(f"  built dist/{n['slug']}/index.html")
+        print(f"  built dist/{page_path(n['slug'])}index.html")
 
-    # One Netlify site serving every subdomain (see README).
-    d = site["domain"]
-    rules = [f"https://{n['slug']}.{d}/*  /{n['slug']}/:splat  200!" for n in niches if n["slug"] != "root"]
-    rules += [f"https://www.{d}/*  https://{d}/:splat  301!", f"https://{d}/*  /root/:splat  200!"]
-    (DIST / "_redirects").write_text("\n".join(rules) + "\n", encoding="utf-8")
     print(f"Done: {len(niches)} pages in {DIST.relative_to(ROOT)}/")
 
 
