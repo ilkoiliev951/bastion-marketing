@@ -1,0 +1,15 @@
+# AWS Amplify Hosting settings.
+# The landing pages are pre-built into sites/dist (run `python3 build.py`
+# in sites/ before pushing), so Amplify only has to publish that folder.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Publishing pre-built pages from sites/dist"
+  artifacts:
+    baseDirectory: sites/dist
+    files:
+      - '**/*'
+  cache:
+    paths: []
