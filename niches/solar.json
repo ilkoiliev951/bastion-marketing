@@ -1,0 +1,125 @@
+{
+  "slug": "solar",
+  "label": "Solar",
+  "title": "Bastion Marketing for Solar Installers — Qualified Solar Appointments",
+  "description": "Pre-qualified homeowner appointments for solar installers: homeowners only, good roofs, real interest. Meta and Google ads with instant follow-up.",
+  "cta": "Book a strategy call",
+  "topbar": {
+    "text": "We work with <strong>one solar installer per territory</strong>. Check if yours is still open.",
+    "link": "Check availability"
+  },
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1655300256335-beef51a914fe",
+      "alt": "House with solar panels on the roof",
+      "position": "center",
+      "icon": "sun",
+      "eyebrow": "Appointments for solar installers",
+      "title": "Qualified <span class=\"accent\">solar appointments</span>, not cold lists.",
+      "text": "Homeowners only, with the right roof and a real electric bill, pre-qualified before they reach your sales team."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1660330589257-813305a4a383",
+      "alt": "Installer working on solar panels on a roof",
+      "position": "center 35%",
+      "icon": "filter",
+      "eyebrow": "Pre-qualified",
+      "title": "Your closers talk to <span class=\"accent\">buyers</span>, not browsers.",
+      "text": "Qualifying questions on every form filter out renters, shaded roofs and low bills, so your reps spend time on deals that close."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1761472823286-9f6093ed6663",
+      "alt": "Rainbow over a suburban neighborhood with solar panels on the roofs",
+      "position": "center",
+      "icon": "trending-up",
+      "eyebrow": "Scale by territory",
+      "title": "Grow <span class=\"accent\">territory by territory</span>, predictably.",
+      "text": "Know your cost per appointment and cost per install, then scale the areas that pay back fastest."
+    }
+  ],
+  "checks": ["Exclusive appointments", "Homeowners only", "Compliant ad copy"],
+  "vsl": {
+    "eyebrow": "Watch first",
+    "title": "How solar installers get 40+ qualified appointments a month",
+    "text": "The exact funnel: ads, qualifying questions, follow-up and appointment setting.",
+    "video_title": "The qualified-appointment system for solar",
+    "duration": "12 min",
+    "embed": "",
+    "points": [
+      "Why cheap solar leads end up being the most expensive",
+      "The qualifying questions that protect your closers' time",
+      "How to measure cost per install, not just cost per lead"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Results",
+    "title": "What solar companies say",
+    "text": "Feedback from the installers we work with.",
+    "items": [
+      {
+        "quote": "Our reps stopped complaining about lead quality. Most appointments are homeowners with high bills who already understand the basics.",
+        "name": "Sales director",
+        "role": "Residential solar installer",
+        "result": "46 sits in month 3",
+        "example": true
+      },
+      {
+        "quote": "For the first time we know exactly what one install costs us in marketing. That made scaling into a new territory an easy decision.",
+        "name": "Co-founder",
+        "role": "Solar + battery installer",
+        "result": "Cost per install down 31%",
+        "example": true
+      },
+      {
+        "quote": "Speed-to-lead was the missing piece. Leads get a text in seconds and a call within minutes, and the show rate jumped.",
+        "name": "Operations lead",
+        "role": "Regional solar company",
+        "result": "Show rate 72%",
+        "example": true
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Plans for solar installers",
+    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card.",
+    "note": "Recommended ad budget: $4,000–$15,000 / month depending on your territory and sales capacity.",
+    "plans": [
+      {
+        "name": "Launch",
+        "desc": "For installers testing paid appointments.",
+        "price": "$2,500",
+        "period": "mo",
+        "features": ["Meta ads with qualifying form", "1 territory", "CRM hookup & reporting", "Monthly strategy call"],
+        "cta": "Get started"
+      },
+      {
+        "name": "Growth",
+        "desc": "For sales teams that need full calendars.",
+        "price": "$4,500",
+        "period": "mo",
+        "features": ["Meta + Google ads", "Up to 3 territories", "Instant SMS + call follow-up", "Weekly creative testing", "Bi-weekly calls"],
+        "cta": "Book a strategy call",
+        "featured": true
+      },
+      {
+        "name": "Scale",
+        "desc": "For multi-state solar companies.",
+        "price": "Custom",
+        "period": "",
+        "features": ["Everything in Growth", "Unlimited territories", "Appointment-setting support", "Dedicated strategist"],
+        "cta": "Talk to us"
+      }
+    ]
+  },
+  "book": {
+    "eyebrow": "Free growth plan",
+    "title": "See how many appointments your territory can give you",
+    "text": "Tell us about your company. We'll send a short video audit of your current ads and funnel, plus a 90-day plan.",
+    "points": ["No obligation, no hard sell", "Availability checked for your territory", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Company name",
+    "type_label": "Main offer",
+    "type_options": ["Residential solar", "Solar + battery", "Battery only", "Commercial solar"],
+    "button": "Get my free growth plan"
+  },
+  "footer_about": "Qualified appointment generation for solar installers: ads, qualifying funnels and fast follow-up."
+}

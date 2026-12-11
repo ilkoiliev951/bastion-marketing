@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 64" width="526" height="64">
+  <!-- Split shield -->
+  <path d="M6,6 H29.5 V58 C17,52.5 6,43 6,28 Z" fill="#09090b"/>
+  <path d="M34.5,6 H58 V28 C58,43 47,52.5 34.5,58 Z" fill="#a1a1aa"/>
+  <g fill="none" stroke="#09090b" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2.1">
+    <!-- BASTION -->
+    <path d="M78,41 V23 H87 A4.5 4.5 0 0 1 87,32 H78 M78,32 H88 A4.5 4.5 0 0 1 88,41 H78 M106.2,41 L114.7,25 L123.2,41 M152.4,23 H141.4 A4.5 4.5 0 0 0 141.4,32 H147.9 A4.5 4.5 0 0 1 147.9,41 H136.9 M166.4,23 H182.4 M174.4,23 V41 M196.4,23 V41 M242.4,41 V23 L256.4,41 V23"/>
+    <circle cx="219.4" cy="32" r="9"/>
+    <!-- MARKETING -->
+    <path d="M286.4,41 V23 L294.4,33 L302.4,23 V41"/>
+    <path d="M316.4,41 L324.9,25 L333.4,41"/>
+    <path d="M347.4,41 V23 H356.4 A4.5 4.5 0 0 1 356.4,32 H347.4 M353.9,32 L360.9,41"/>
+    <path d="M374.9,23 V41 M387.4,23 L377.4,32 L387.4,41"/>
+    <path d="M413.4,23 H401.4 V41 H413.4 M401.4,32 H410.9"/>
+    <path d="M427.4,23 H443.4 M435.4,23 V41"/>
+    <path d="M457.4,23 V41"/>
+    <path d="M471.4,41 V23 L485.4,41 V23"/>
+    <path d="M514.76,25.64 A9 9 0 1 0 517.4,32 H509.4"/>
+  </g>
+</svg>

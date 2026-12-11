@@ -1,0 +1,125 @@
+{
+  "slug": "roofing",
+  "label": "Roofing",
+  "title": "Bastion Marketing for Roofers — Exclusive Roofing Leads",
+  "description": "Exclusive roof replacement and repair leads for roofing contractors. Meta ads, Google ads, storm campaigns and instant follow-up.",
+  "cta": "Book a strategy call",
+  "topbar": {
+    "text": "We work with <strong>one roofing company per city</strong>. Check if your market is still open.",
+    "link": "Check availability"
+  },
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1",
+      "alt": "Roofer working on a shingle roof with a power drill",
+      "position": "center 35%",
+      "icon": "house",
+      "eyebrow": "Lead generation for roofers",
+      "title": "More <span class=\"accent\">roof replacements</span> booked, fewer tire-kickers.",
+      "text": "Exclusive leads from homeowners who need a new roof, delivered to your phone and CRM in real time."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1635424709870-cdc6e64f0e20",
+      "alt": "Two roofers measuring and working on a roof",
+      "position": "center 30%",
+      "icon": "cloud-lightning",
+      "eyebrow": "Storm-ready campaigns",
+      "title": "Be the first call <span class=\"accent\">after every storm</span>.",
+      "text": "Campaigns that switch on when hail or wind hits your area, so your crews are booked while others are still setting up ads."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1779941373840-a93f6e0d5db0",
+      "alt": "Grey metal roof on a house with white siding and a dormer window",
+      "position": "center",
+      "icon": "badge-dollar-sign",
+      "eyebrow": "Higher ticket jobs",
+      "title": "Sell <span class=\"accent\">metal &amp; premium roofs</span>, not just repairs.",
+      "text": "Targeted offers and financing messaging that attract homeowners ready to invest in a better roof."
+    }
+  ],
+  "checks": ["Exclusive leads, never shared", "Month-to-month", "Live in 14 days"],
+  "vsl": {
+    "eyebrow": "Watch first",
+    "title": "How roofers are booking 20+ inspections a month with paid ads",
+    "text": "See the exact ads, landing pages and follow-up we set up for roofing companies.",
+    "video_title": "The roofing lead machine, step by step",
+    "duration": "11 min",
+    "embed": "",
+    "points": [
+      "Why shared leads from directories kill your close rate",
+      "The free-inspection offer homeowners actually respond to",
+      "How to turn storm season into a full pipeline"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Results",
+    "title": "What roofing owners say",
+    "text": "Feedback from the roofing companies we work with.",
+    "items": [
+      {
+        "quote": "We stopped buying shared leads completely. Now every call is a homeowner who only talked to us, and our close rate shows it.",
+        "name": "Owner",
+        "role": "Residential roofing, 4 crews",
+        "result": "34 inspections in month 2",
+        "example": true
+      },
+      {
+        "quote": "After the hailstorm the campaign was live the same morning. We booked out three weeks of work in four days.",
+        "name": "General manager",
+        "role": "Storm restoration contractor",
+        "result": "$410k in signed jobs",
+        "example": true
+      },
+      {
+        "quote": "The metal roof campaign changed our average ticket. Fewer small repairs, more full replacements.",
+        "name": "Founder",
+        "role": "Metal roofing specialist",
+        "result": "Average job up 38%",
+        "example": true
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Simple plans for roofing companies",
+    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card.",
+    "note": "Recommended ad budget: $2,500–$8,000 / month depending on your market and season.",
+    "plans": [
+      {
+        "name": "Launch",
+        "desc": "For owner-operators who need steady inspections.",
+        "price": "$1,800",
+        "period": "mo",
+        "features": ["Meta or Google ads", "1 free-inspection landing page", "Call tracking & reporting", "Monthly strategy call"],
+        "cta": "Get started"
+      },
+      {
+        "name": "Growth",
+        "desc": "For teams with multiple crews to keep busy.",
+        "price": "$3,200",
+        "period": "mo",
+        "features": ["Meta + Google + Local Services Ads", "Storm-response campaigns", "Instant SMS follow-up", "Review engine", "Bi-weekly calls"],
+        "cta": "Book a strategy call",
+        "featured": true
+      },
+      {
+        "name": "Dominate",
+        "desc": "For multi-market roofing companies.",
+        "price": "Custom",
+        "period": "",
+        "features": ["Everything in Growth", "Campaigns for every city", "Weekly creative production", "Dedicated strategist"],
+        "cta": "Talk to us"
+      }
+    ]
+  },
+  "book": {
+    "eyebrow": "Free growth plan",
+    "title": "See how many roofing jobs your market can give you",
+    "text": "Tell us about your company. We'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.",
+    "points": ["No obligation, no hard sell", "Availability checked for your city", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Company name",
+    "type_label": "Main service",
+    "type_options": ["Roof replacement", "Repairs", "Storm restoration", "Metal roofing", "Commercial roofing"],
+    "button": "Get my free growth plan"
+  },
+  "footer_about": "Exclusive lead generation for roofing contractors: ads, storm campaigns, follow-up and reviews."
+}

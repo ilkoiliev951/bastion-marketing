@@ -1,0 +1,125 @@
+{
+  "slug": "medspa",
+  "label": "Med Spa",
+  "title": "Bastion Marketing for Med Spas — Book More Treatments",
+  "description": "Meta and Google ads, offers and follow-up that book med spa consultations for injectables, laser, body contouring and skin treatments.",
+  "cta": "Book a strategy call",
+  "topbar": {
+    "text": "We partner with <strong>one med spa per area</strong>. Check if yours is still open.",
+    "link": "Check availability"
+  },
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1785852790570-0d2858068c70",
+      "alt": "Esthetician performing a facial treatment on a client",
+      "position": "center",
+      "icon": "sparkles",
+      "eyebrow": "Client growth for med spas",
+      "title": "A fully booked <span class=\"accent\">treatment calendar</span>.",
+      "text": "Ads and offers that bring in new clients for the treatments you want to sell more of, then bring them back."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1785861485926-93a13556d656",
+      "alt": "Practitioner giving an aesthetic injection",
+      "position": "center 30%",
+      "icon": "syringe",
+      "eyebrow": "High-value services",
+      "title": "More <span class=\"accent\">injectable &amp; laser</span> consultations.",
+      "text": "Dedicated campaigns for Botox, fillers, laser and body contouring, with policy-safe ad copy that gets approved."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1595871151608-bc7abd1caca3",
+      "alt": "White vanity table with a mirror in a bright treatment room",
+      "position": "center",
+      "icon": "repeat",
+      "eyebrow": "Memberships & rebooking",
+      "title": "Turn first visits into <span class=\"accent\">memberships</span>.",
+      "text": "Automatic reminders, rebooking texts and member offers that raise the lifetime value of every client."
+    }
+  ],
+  "checks": ["Ad-policy-safe creative", "Month-to-month", "You own the ad accounts"],
+  "vsl": {
+    "eyebrow": "Watch first",
+    "title": "How med spas book 60+ new consultations a month",
+    "text": "The offers, ads and follow-up we use to fill med spa calendars without discounting everything.",
+    "video_title": "The med spa client-growth system",
+    "duration": "10 min",
+    "embed": "",
+    "points": [
+      "The intro offer that attracts clients who come back",
+      "How to advertise injectables without getting ads rejected",
+      "Why rebooking and memberships matter more than new leads"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Results",
+    "title": "What med spa owners say",
+    "text": "Feedback from the med spas we work with.",
+    "items": [
+      {
+        "quote": "The calendar is booked out two weeks ahead now, and the new clients are the ones we actually want: injectables and laser, not just one cheap facial.",
+        "name": "Owner",
+        "role": "Medical spa, 3 injectors",
+        "result": "+70 consults / month",
+        "example": true
+      },
+      {
+        "quote": "Our ads used to get rejected every other week. Now everything is approved and running, and the cost per booking keeps dropping.",
+        "name": "Nurse injector & founder",
+        "role": "Aesthetic clinic",
+        "result": "$42 cost per booking",
+        "example": true
+      },
+      {
+        "quote": "The rebooking texts alone paid for the service. Clients come back on schedule without us chasing them.",
+        "name": "Clinic manager",
+        "role": "Skin & laser studio",
+        "result": "Membership sign-ups tripled",
+        "example": true
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Plans for med spas and aesthetic clinics",
+    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card.",
+    "note": "Recommended ad budget: $1,500–$6,000 / month depending on your area and services.",
+    "plans": [
+      {
+        "name": "Launch",
+        "desc": "For new or single-provider med spas.",
+        "price": "$1,800",
+        "period": "mo",
+        "features": ["Meta ads", "1 offer landing page", "Booking tracking & reporting", "Monthly strategy call"],
+        "cta": "Get started"
+      },
+      {
+        "name": "Growth",
+        "desc": "For med spas with several providers to keep busy.",
+        "price": "$3,200",
+        "period": "mo",
+        "features": ["Meta + Google ads", "Pages per treatment", "Instant SMS follow-up & reminders", "Rebooking & membership campaigns", "Bi-weekly calls"],
+        "cta": "Book a strategy call",
+        "featured": true
+      },
+      {
+        "name": "Multi-location",
+        "desc": "For med spa groups and franchises.",
+        "price": "Custom",
+        "period": "",
+        "features": ["Everything in Growth", "Campaigns for every location", "Weekly creative production", "Dedicated strategist"],
+        "cta": "Talk to us"
+      }
+    ]
+  },
+  "book": {
+    "eyebrow": "Free growth plan",
+    "title": "See how many new clients your area can give you",
+    "text": "Tell us about your med spa. We'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.",
+    "points": ["No obligation, no hard sell", "Availability checked for your area", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Med spa name",
+    "type_label": "Main focus",
+    "type_options": ["Injectables", "Laser & skin", "Body contouring", "Weight loss", "Full-service med spa"],
+    "button": "Get my free growth plan"
+  },
+  "footer_about": "Client growth for med spas and aesthetic clinics: ads, offers, follow-up and memberships."
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "pest-control",
+  "label": "Pest Control",
+  "title": "Bastion Marketing for Pest Control — Recurring Customers on Autopilot",
+  "description": "Ads and follow-up that bring pest control companies new recurring service plans, not just one-off treatments.",
+  "cta": "Book a strategy call",
+  "topbar": {
+    "text": "We work with <strong>one pest control company per city</strong>. Check if yours is still open.",
+    "link": "Check availability"
+  },
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1581578017093-cd30fce4eeb7",
+      "alt": "Technician in protective gear spraying a treatment outdoors",
+      "position": "center 30%",
+      "icon": "bug",
+      "eyebrow": "Growth for pest control companies",
+      "title": "Turn one-off calls into <span class=\"accent\">recurring plans</span>.",
+      "text": "Campaigns built around quarterly service plans, so every new customer keeps paying long after the first visit."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1670989292166-8b20b9530438",
+      "alt": "Technician treating the outside of a house",
+      "position": "center",
+      "icon": "calendar-clock",
+      "eyebrow": "Seasonal campaigns",
+      "title": "Ready for <span class=\"accent\">every season's</span> bugs.",
+      "text": "Ants in spring, mosquitoes in summer, rodents in fall. Ads that switch with the season, so you're always the one homeowners find."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1628133287836-40bd5453bed1",
+      "alt": "White house with a green lawn and trees",
+      "position": "center",
+      "icon": "shield-check",
+      "eyebrow": "Trusted locally",
+      "title": "Become the <span class=\"accent\">most-reviewed</span> pest company in town.",
+      "text": "Automatic review requests after every service build the star rating that wins the next customer."
+    }
+  ],
+  "checks": ["Recurring-plan focused", "Month-to-month", "Live in 14 days"],
+  "vsl": {
+    "eyebrow": "Watch first",
+    "title": "How pest control companies add 50+ recurring customers a month",
+    "text": "The exact offer, ads and follow-up we use to sell service plans instead of single treatments.",
+    "video_title": "The recurring-revenue system for pest control",
+    "duration": "8 min",
+    "embed": "",
+    "points": [
+      "The first-service offer that converts into a yearly plan",
+      "How seasonal ads keep the phone ringing all year",
+      "Why speed-to-lead decides who gets the customer"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Results",
+    "title": "What pest control owners say",
+    "text": "Feedback from the pest control companies we work with.",
+    "items": [
+      {
+        "quote": "Most of the new customers sign up for the quarterly plan now. That's revenue we keep getting every season.",
+        "name": "Owner",
+        "role": "Residential pest control",
+        "result": "+62 recurring plans in 90 days",
+        "example": true
+      },
+      {
+        "quote": "Mosquito season used to be a scramble. This year the campaign was live before the first complaints came in.",
+        "name": "Operations manager",
+        "role": "Pest & mosquito control",
+        "result": "Summer bookings doubled",
+        "example": true
+      },
+      {
+        "quote": "We went from a handful of Google reviews to being the top-rated company in our area within a few months.",
+        "name": "Founder",
+        "role": "Family-owned pest control",
+        "result": "4.9★ from 180+ reviews",
+        "example": true
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Plans for pest control companies",
+    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card.",
+    "note": "Recommended ad budget: $1,500–$5,000 / month depending on your area and season.",
+    "plans": [
+      {
+        "name": "Launch",
+        "desc": "For owner-operators building a customer base.",
+        "price": "$1,500",
+        "period": "mo",
+        "features": ["Meta or Google ads", "1 service-plan landing page", "Call tracking & reporting", "Monthly strategy call"],
+        "cta": "Get started"
+      },
+      {
+        "name": "Growth",
+        "desc": "For growing teams with routes to fill.",
+        "price": "$2,800",
+        "period": "mo",
+        "features": ["Meta + Google + Local Services Ads", "Seasonal campaigns", "Instant SMS follow-up", "Review engine", "Bi-weekly calls"],
+        "cta": "Book a strategy call",
+        "featured": true
+      },
+      {
+        "name": "Dominate",
+        "desc": "For multi-branch pest control companies.",
+        "price": "Custom",
+        "period": "",
+        "features": ["Everything in Growth", "Campaigns for every branch", "Local SEO per location", "Dedicated strategist"],
+        "cta": "Talk to us"
+      }
+    ]
+  },
+  "book": {
+    "eyebrow": "Free growth plan",
+    "title": "See how many recurring customers your area can give you",
+    "text": "Tell us about your company. We'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.",
+    "points": ["No obligation, no hard sell", "Availability checked for your city", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Company name",
+    "type_label": "Main service",
+    "type_options": ["General pest control", "Termites", "Rodents", "Mosquitoes", "Wildlife", "Commercial"],
+    "button": "Get my free growth plan"
+  },
+  "footer_about": "Recurring-revenue marketing for pest control companies: ads, seasonal campaigns, follow-up and reviews."
+}

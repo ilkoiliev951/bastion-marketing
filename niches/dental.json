@@ -1,0 +1,125 @@
+{
+  "slug": "dental",
+  "label": "Dental",
+  "title": "Bastion Marketing for Dentists — New Patients Every Month",
+  "description": "Meta and Google ads, landing pages and follow-up that fill your schedule with new dental patients. Implants, Invisalign, cosmetic and family dentistry.",
+  "cta": "Book a practice audit",
+  "topbar": {
+    "text": "We partner with <strong>one dental practice per area</strong>. Check if yours is still open.",
+    "link": "Check availability"
+  },
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09",
+      "alt": "Modern dental office with chair and equipment",
+      "position": "center",
+      "icon": "smile",
+      "eyebrow": "Patient growth for dental practices",
+      "title": "Fill your chairs with <span class=\"accent\">new patients</span>, every month.",
+      "text": "Ads, landing pages and fast follow-up that turn local searches into booked appointments, not just clicks."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b",
+      "alt": "Dentist talking to a patient in a modern dental office",
+      "position": "center",
+      "icon": "gem",
+      "eyebrow": "High-value treatments",
+      "title": "More <span class=\"accent\">implant &amp; Invisalign</span> consults on the calendar.",
+      "text": "Dedicated campaigns for the treatments that grow your production, with offers that pre-qualify patients for financing."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+      "alt": "Close-up of a woman smiling",
+      "position": "center 30%",
+      "icon": "phone-call",
+      "eyebrow": "Front desk friendly",
+      "title": "Leads answered in <span class=\"accent\">60 seconds</span>, not 6 hours.",
+      "text": "Instant text replies and reminders so your front desk talks to warm patients, and fewer of them no-show."
+    }
+  ],
+  "checks": ["No long contracts", "You own the ad accounts", "HIPAA-aware lead handling"],
+  "vsl": {
+    "eyebrow": "Watch first",
+    "title": "How we bring dental practices 30+ new patient calls a month",
+    "text": "A short walkthrough of the exact system: the ads, the offer, the landing page and the follow-up.",
+    "video_title": "The new-patient system for dental practices",
+    "duration": "9 min",
+    "embed": "",
+    "points": [
+      "The one offer that gets new patients to book a first visit",
+      "Why most dental ads get clicks but no appointments",
+      "How to cut no-shows with automatic reminders"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Results",
+    "title": "What practice owners say",
+    "text": "Feedback from the practices we work with.",
+    "items": [
+      {
+        "quote": "We went from a few new patients a week to a full hygiene schedule. The front desk finally has warm leads to call instead of cold ones.",
+        "name": "Practice owner",
+        "role": "General dentistry, 2 locations",
+        "result": "+40 new patients / month",
+        "example": true
+      },
+      {
+        "quote": "The implant campaign paid for the whole year in the first two months. Every consult shows up already knowing the price range.",
+        "name": "Lead dentist",
+        "role": "Implant & cosmetic practice",
+        "result": "12 implant cases in 60 days",
+        "example": true
+      },
+      {
+        "quote": "Reporting is simple: how many people booked and what each one cost. No vanity metrics, no jargon.",
+        "name": "Office manager",
+        "role": "Family dental practice",
+        "result": "$118 cost per booked patient",
+        "example": true
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Plans for single and multi-location practices",
+    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card.",
+    "note": "Recommended ad budget: $2,000–$6,000 / month depending on your area and goals.",
+    "plans": [
+      {
+        "name": "Starter",
+        "desc": "For practices that want a steady flow of new patients.",
+        "price": "$2,000",
+        "period": "mo",
+        "features": ["Meta or Google ads", "1 new-patient landing page", "Call tracking & monthly report", "Monthly strategy call"],
+        "cta": "Get started"
+      },
+      {
+        "name": "Growth",
+        "desc": "For practices adding high-value treatments.",
+        "price": "$3,500",
+        "period": "mo",
+        "features": ["Meta + Google ads", "New-patient + implant/Invisalign pages", "Instant SMS follow-up & reminders", "Review requests after every visit", "Bi-weekly calls"],
+        "cta": "Book a practice audit",
+        "featured": true
+      },
+      {
+        "name": "Group",
+        "desc": "For DSOs and multi-location groups.",
+        "price": "Custom",
+        "period": "",
+        "features": ["Everything in Growth", "Campaigns for every location", "Local SEO per office", "Dedicated strategist"],
+        "cta": "Talk to us"
+      }
+    ]
+  },
+  "book": {
+    "eyebrow": "Free practice audit",
+    "title": "See how many new patients your area can give you",
+    "text": "Tell us about your practice. We'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.",
+    "points": ["No obligation, no hard sell", "Availability checked for your area", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Practice name",
+    "type_label": "Main focus",
+    "type_options": ["General / family", "Implants", "Invisalign / ortho", "Cosmetic", "Pediatric", "Multi-location"],
+    "button": "Get my free practice audit"
+  },
+  "footer_about": "Patient acquisition for dental practices: ads, landing pages, follow-up and reviews."
+}

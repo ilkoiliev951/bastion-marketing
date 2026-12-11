@@ -1,0 +1,130 @@
+{
+  "slug": "root",
+  "label": "Local Business",
+  "title": "Bastion Marketing — Paid Ads & Lead Generation for Local Businesses",
+  "description": "Bastion Marketing runs Meta ads, Google ads and follow-up systems for dental practices, roofers, pest control companies, solar installers and med spas.",
+  "cta": "Book a strategy call",
+  "topbar": {
+    "text": "We work with <strong>one business per industry, per city</strong>. Check if your area is still open.",
+    "link": "Check availability"
+  },
+  "slides": [
+    {
+      "image": "https://images.unsplash.com/photo-1635424709870-cdc6e64f0e20",
+      "alt": "Two roofers working on a roof",
+      "position": "center 30%",
+      "icon": "target",
+      "eyebrow": "Paid ads for local businesses",
+      "title": "More customers. <span class=\"accent\">Fewer empty days</span> on the calendar.",
+      "text": "We run Meta ads, Google ads and instant follow-up for service businesses, so leads turn into booked jobs and appointments."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09",
+      "alt": "Modern dental office with chair and equipment",
+      "position": "center",
+      "icon": "layers",
+      "eyebrow": "Built for your industry",
+      "title": "One system, <span class=\"accent\">tuned for your trade</span>.",
+      "text": "Dental, roofing, pest control, solar and med spas each get offers, ads and pages built for how their customers buy."
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1655300256335-beef51a914fe",
+      "alt": "House with solar panels on the roof",
+      "position": "center",
+      "icon": "key-round",
+      "eyebrow": "You own everything",
+      "title": "Your ads, your data, <span class=\"accent\">your growth</span>.",
+      "text": "Ad accounts, landing pages and leads are set up in your name. Month-to-month, no lock-in."
+    }
+  ],
+  "checks": ["One partner per industry, per city", "Month-to-month", "You own the ad accounts"],
+  "industries": {
+    "eyebrow": "Industries",
+    "title": "Pick your industry",
+    "text": "Each industry has its own page with the offers, results and pricing that fit it."
+  },
+  "vsl": {
+    "eyebrow": "Watch first",
+    "title": "How we turn ad spend into booked customers",
+    "text": "A short walkthrough of the system we build for every client: ads, landing page, follow-up and reviews.",
+    "video_title": "The Bastion growth system in 10 minutes",
+    "duration": "10 min",
+    "embed": "",
+    "points": [
+      "Why most local businesses waste money on ads",
+      "The four parts every profitable campaign needs",
+      "How we decide if ads will work for you before you spend"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Results",
+    "title": "What our clients say",
+    "text": "Feedback from the businesses we work with.",
+    "items": [
+      {
+        "quote": "Every lead is ours alone and gets answered in seconds. It's the first marketing we've paid for that we can actually measure.",
+        "name": "Owner",
+        "role": "Roofing company",
+        "result": "34 inspections in month 2",
+        "example": true
+      },
+      {
+        "quote": "We went from a few new patients a week to a full hygiene schedule within three months.",
+        "name": "Practice owner",
+        "role": "Dental practice, 2 locations",
+        "result": "+40 new patients / month",
+        "example": true
+      },
+      {
+        "quote": "Our calendar is booked two weeks ahead, and clients come back on schedule thanks to the rebooking texts.",
+        "name": "Owner",
+        "role": "Medical spa",
+        "result": "+70 consults / month",
+        "example": true
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Simple plans. No long contracts.",
+    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card. Industry pages show exact plans.",
+    "note": "Prices vary by industry. Pick your industry above for exact plans.",
+    "plans": [
+      {
+        "name": "Launch",
+        "desc": "For owner-operators ready for a steady flow of customers.",
+        "price": "From $1,500",
+        "period": "mo",
+        "features": ["One ad platform (Meta or Google)", "1 landing page", "Call tracking & reporting", "Monthly strategy call"],
+        "cta": "Get started"
+      },
+      {
+        "name": "Growth",
+        "desc": "For growing teams with schedules to fill.",
+        "price": "From $2,800",
+        "period": "mo",
+        "features": ["Meta + Google ads", "Multiple landing pages", "Instant SMS follow-up", "Review engine", "Bi-weekly calls"],
+        "cta": "Book a strategy call",
+        "featured": true
+      },
+      {
+        "name": "Dominate",
+        "desc": "For multi-location businesses.",
+        "price": "Custom",
+        "period": "",
+        "features": ["Everything in Growth", "Campaigns for every location", "Weekly creative production", "Dedicated strategist"],
+        "cta": "Talk to us"
+      }
+    ]
+  },
+  "book": {
+    "eyebrow": "Free growth plan",
+    "title": "See how many customers your market can give you",
+    "text": "Tell us about your business. We'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.",
+    "points": ["No obligation, no hard sell", "Availability checked for your industry and city", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Business name",
+    "type_label": "Industry",
+    "type_options": ["Dental", "Roofing", "Pest control", "Solar", "Med spa", "Other home service"],
+    "button": "Get my free growth plan"
+  },
+  "footer_about": "Paid ads and lead generation for dental practices, roofers, pest control companies, solar installers and med spas."
+}
