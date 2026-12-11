@@ -139,7 +139,7 @@ def render_industries(n, niches, site):
             continue
         s = other["slides"][0]
         cards.append(f"""
-          <a class="industry reveal" href="{site_link(other["slug"], site)}" data-site="{other["slug"]}">
+          <a class="industry reveal" data-niche="{other["slug"]}" href="{site_link(other["slug"], site)}" data-site="{other["slug"]}">
             <img src="{img(s["image"], 700)}" alt="{e(s["alt"])}" loading="lazy">
             <h3>{e(other["label"])}</h3>
             <span>See how we help {icon("arrow-up-right")}</span>
@@ -328,7 +328,7 @@ def render_page(n, niches, site):
     canonical = site_link(n["slug"], site)
     og = img(n["slides"][0]["image"], 1200)
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-niche="{n["slug"]}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -365,6 +365,33 @@ def render_page(n, niches, site):
 """
 
 
+# Brand colours per page: (dark shade, main colour, second colour).
+# Keep in step with the [data-niche] colours in shared/css/site.css.
+COLOURS = {
+    "root":         ("#4f46e5", "#6366f1", "#a855f7"),
+    "dental":       ("#0369a1", "#0ea5e9", "#14b8a6"),
+    "roofing":      ("#c2410c", "#f97316", "#ef4444"),
+    "pest-control": ("#15803d", "#22c55e", "#84cc16"),
+    "solar":        ("#b45309", "#f59e0b", "#f97316"),
+    "medspa":       ("#be185d", "#ec4899", "#a855f7"),
+}
+
+
+def tint_logos(slug, img_dir):
+    """Recolour the shield in the logo and favicon to the page's colours."""
+    ink, main_c, second = COLOURS.get(slug, COLOURS["root"])
+    grad = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{main_c}"/><stop offset="1" stop-color="{second}"/></linearGradient></defs>')
+    logo = (img_dir / "logo.svg").read_text(encoding="utf-8")
+    logo = logo.replace('fill="#09090b"/>', f'fill="{ink}"/>', 1).replace('fill="#a1a1aa"', 'fill="url(#g)"', 1)
+    logo = logo.replace("<!-- Split shield -->", grad, 1)
+    (img_dir / "logo.svg").write_text(logo, encoding="utf-8")
+    fav = (img_dir / "favicon.svg").read_text(encoding="utf-8")
+    fav = fav.replace('fill="#a1a1aa"', 'fill="url(#g)"', 1)
+    fav = fav.replace("<rect", grad + "\n  <rect", 1)
+    (img_dir / "favicon.svg").write_text(fav, encoding="utf-8")
+
+
 def main():
     site = load(ROOT / "site.json")
     niches = [load(ROOT / "niches" / f"{slug}.json") for slug in site["pages"]]
@@ -374,6 +401,7 @@ def main():
     for n in niches:
         out = DIST / n["slug"]
         shutil.copytree(SHARED, out / "assets")
+        tint_logos(n["slug"], out / "assets" / "img")
         (out / "index.html").write_text(render_page(n, niches, site), encoding="utf-8")
         print(f"  built dist/{n['slug']}/index.html")
 
