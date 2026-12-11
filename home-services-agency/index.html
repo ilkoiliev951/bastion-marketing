@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bastion Marketing — Lead Generation for Home Service Companies</title>
+  <meta name="description" content="Bastion Marketing runs Meta ads, Google ads and local SEO for HVAC, plumbing, roofing and other home service companies. More booked jobs, no shared leads.">
+  <meta name="theme-color" content="#0f171c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Announcement bar (same pattern as the Bastion RUO bar) -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <p>We work with <strong>one company per trade, per city</strong>. Check if your area is still open.</p>
+      <a href="#contact" class="topbar__link">Check availability <i data-lucide="arrow-right"></i></a>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Bastion Marketing home">
+        <img src="assets/logo.svg" alt="Bastion" width="166" height="40">
+        <span class="logo__sub">Marketing</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#calculator">ROI calculator</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn btn--primary nav__cta">Book a strategy call</a>
+      </nav>
+      <a href="#contact" class="btn btn--primary header__cta">Book a strategy call</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <span class="eyebrow"><i data-lucide="home"></i> Growth agency for home services</span>
+          <h1>More booked jobs.<br><span class="accent">Fewer empty days</span> on the calendar.</h1>
+          <p class="lead">We run Meta ads, Google ads and local SEO for HVAC, plumbing, roofing and other home service companies. You get exclusive leads that call you, not shared ones sold to five competitors.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--primary btn--lg">Get a free growth plan <i data-lucide="arrow-right"></i></a>
+            <a href="#calculator" class="btn btn--ghost btn--lg"><i data-lucide="calculator"></i> Estimate your ROI</a>
+          </div>
+          <ul class="hero__checks">
+            <li><i data-lucide="check-circle-2"></i> Month-to-month</li>
+            <li><i data-lucide="check-circle-2"></i> You own the ad accounts</li>
+            <li><i data-lucide="check-circle-2"></i> Live in 14 days</li>
+          </ul>
+        </div>
+
+        <!-- Dashboard mock-up (illustration, not real data) -->
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="dash">
+            <div class="dash__head">
+              <div class="dash__dots"><span></span><span></span><span></span></div>
+              <span class="dash__title">Campaign overview · Example</span>
+            </div>
+            <div class="dash__kpis">
+              <div class="kpi"><span class="kpi__label">Leads</span><span class="kpi__value">142</span><span class="kpi__trend up">+38%</span></div>
+              <div class="kpi"><span class="kpi__label">Booked jobs</span><span class="kpi__value">61</span><span class="kpi__trend up">+29%</span></div>
+              <div class="kpi"><span class="kpi__label">ROAS</span><span class="kpi__value">6.2x</span><span class="kpi__trend up">+1.4</span></div>
+            </div>
+            <div class="dash__chart">
+              <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#2bd99f" stop-opacity=".45"/>
+                    <stop offset="1" stop-color="#2bd99f" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 100 L40 92 L80 96 L120 74 L160 78 L200 52 L240 58 L280 30 L320 18 L320 120 L0 120Z" fill="url(#g)"/>
+                <path class="dash__line" d="M0 100 L40 92 L80 96 L120 74 L160 78 L200 52 L240 58 L280 30 L320 18" fill="none" stroke="#2bd99f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="dash__feed">
+              <div class="feed-item"><span class="feed-icon"><i data-lucide="phone-incoming"></i></span><div><strong>New call · AC repair</strong><small>Answered in 0:42 · booked</small></div><span class="pill">$1,240</span></div>
+              <div class="feed-item"><span class="feed-icon"><i data-lucide="message-square"></i></span><div><strong>Form lead · Water heater</strong><small>Auto-text sent in 8s</small></div><span class="pill pill--muted">New</span></div>
+            </div>
+          </div>
+          <div class="float-card float-card--a"><i data-lucide="star"></i><div><strong>4.9 ★</strong><small>Google rating goal</small></div></div>
+          <div class="float-card float-card--b"><i data-lucide="zap"></i><div><strong>&lt; 60s</strong><small>Lead response</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADES MARQUEE -->
+    <section class="trades" aria-label="Trades we work with">
+      <div class="marquee">
+        <div class="marquee__track">
+          <span><i data-lucide="thermometer-snowflake"></i> HVAC</span>
+          <span><i data-lucide="droplets"></i> Plumbing</span>
+          <span><i data-lucide="house"></i> Roofing</span>
+          <span><i data-lucide="plug-zap"></i> Electrical</span>
+          <span><i data-lucide="sun"></i> Solar</span>
+          <span><i data-lucide="trees"></i> Landscaping</span>
+          <span><i data-lucide="bug"></i> Pest control</span>
+          <span><i data-lucide="hammer"></i> Remodeling</span>
+          <span><i data-lucide="paint-roller"></i> Painting</span>
+          <span><i data-lucide="warehouse"></i> Garage doors</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">The problem</span>
+          <h2>Shared leads and slow follow-up are eating your margin</h2>
+          <p>Most contractors pay lead directories for the same homeowner five other companies are calling. We build a lead engine you own instead.</p>
+        </div>
+        <div class="compare reveal">
+          <div class="compare__col compare__col--bad">
+            <h3><i data-lucide="x-circle"></i> Lead directories</h3>
+            <ul>
+              <li>Same lead sold to 3–5 competitors</li>
+              <li>You pay even when the lead is junk</li>
+              <li>Race to the bottom on price</li>
+              <li>Nothing left when you stop paying</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--good">
+            <h3><i data-lucide="check-circle-2"></i> The Bastion system</h3>
+            <ul>
+              <li>Exclusive leads in your name</li>
+              <li>Every lead tracked to a booked job</li>
+              <li>Sell on quality, not lowest price</li>
+              <li>Ads, pages and reviews you keep</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section--alt" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Services</span>
+          <h2>Everything that turns clicks into booked jobs</h2>
+          <p>One team for ads, pages, follow-up and reviews, so nothing falls through the cracks between agencies.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="megaphone"></i></span>
+            <h3>Meta ads</h3>
+            <p>Facebook and Instagram campaigns with seasonal offers, before-and-after creative and local targeting.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="search"></i></span>
+            <h3>Google Search &amp; Local Services Ads</h3>
+            <p>Show up when homeowners search "emergency plumber near me", with call tracking on every click.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="map-pin"></i></span>
+            <h3>Local SEO &amp; Google Business Profile</h3>
+            <p>Rank in the map pack for your service areas with optimized profiles, citations and service pages.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="layout-template"></i></span>
+            <h3>Landing pages that convert</h3>
+            <p>Fast, mobile-first pages per service and city, with click-to-call, financing badges and instant quotes.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="bot"></i></span>
+            <h3>Speed-to-lead automation</h3>
+            <p>Missed-call text-back, instant SMS replies and booking links, so leads are answered in under 60 seconds.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="star"></i></span>
+            <h3>Review engine</h3>
+            <p>Automatic review requests after every job, to build the star rating that wins the next customer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDE BANNER (same pattern as the "Science-Backed" banner) -->
+    <section class="section">
+      <div class="container">
+        <div class="banner reveal">
+          <div class="banner__copy">
+            <span class="eyebrow">Our promise</span>
+            <h2>Exclusive by design. One trade, one city, one partner.</h2>
+            <p>We never run ads for two competitors in the same market. When you grow, we don't take your rival's money to compete against you.</p>
+            <a href="#contact" class="btn btn--primary">Check if your city is open <i data-lucide="arrow-right"></i></a>
+          </div>
+          <div class="banner__stats">
+            <div class="stat"><span class="stat__num" data-count="14">0</span><span class="stat__unit">days</span><span class="stat__label">from kickoff to live ads</span></div>
+            <div class="stat"><span class="stat__num" data-count="60">0</span><span class="stat__unit">sec</span><span class="stat__label">target lead response time</span></div>
+            <div class="stat"><span class="stat__num" data-count="100">0</span><span class="stat__unit">%</span><span class="stat__label">of ad accounts owned by you</span></div>
+            <div class="stat"><span class="stat__num" data-count="1">0</span><span class="stat__unit">partner</span><span class="stat__label">per trade, per city</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section--alt" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Process</span>
+          <h2>From first call to a full calendar in four steps</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Market audit</h3>
+            <p>We study your service area, competitors, average ticket and capacity, and set a cost-per-booked-job target.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Build</h3>
+            <p>Landing pages, tracking, call recording, CRM hookup and the first round of ad creative.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Launch</h3>
+            <p>Campaigns go live within 14 days. Leads land in your phone, inbox and CRM with automatic follow-up.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Scale</h3>
+            <p>Weekly optimization and a monthly call. We scale what books jobs and cut what doesn't.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ROI CALCULATOR -->
+    <section class="section" id="calculator">
+      <div class="container calc">
+        <div class="calc__intro reveal">
+          <span class="eyebrow">ROI calculator</span>
+          <h2>What could paid ads be worth to you?</h2>
+          <p>Move the sliders to match your business. ROAS (return on ad spend) shows how many dollars of jobs each $1 of ads brings in.</p>
+          <p class="calc__note"><i data-lucide="info"></i> Estimates only. Real results depend on your market, offer, reviews and how fast you answer the phone.</p>
+        </div>
+        <div class="calc__panel reveal">
+          <div class="calc__inputs">
+            <label class="range">
+              <span>Monthly ad budget <output id="o-budget">$3,000</output></span>
+              <input type="range" id="i-budget" min="1000" max="20000" step="500" value="3000">
+            </label>
+            <label class="range">
+              <span>Cost per lead <output id="o-cpl">$60</output></span>
+              <input type="range" id="i-cpl" min="20" max="250" step="5" value="60">
+            </label>
+            <label class="range">
+              <span>Leads that book a job <output id="o-rate">40%</output></span>
+              <input type="range" id="i-rate" min="10" max="80" step="5" value="40">
+            </label>
+            <label class="range">
+              <span>Average job value <output id="o-ticket">$850</output></span>
+              <input type="range" id="i-ticket" min="150" max="15000" step="50" value="850">
+            </label>
+          </div>
+          <div class="calc__results">
+            <div class="res"><span class="res__label">Leads / month</span><span class="res__value" id="r-leads">50</span></div>
+            <div class="res"><span class="res__label">Booked jobs</span><span class="res__value" id="r-jobs">20</span></div>
+            <div class="res"><span class="res__label">Cost per booked job</span><span class="res__value" id="r-cpj">$150</span></div>
+            <div class="res res--big"><span class="res__label">Revenue from ads</span><span class="res__value" id="r-rev">$17,000</span><span class="res__roas" id="r-roas">5.7x ROAS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section section--alt" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>Simple plans. No long contracts.</h2>
+          <p>Management fee only. Your ad budget is paid straight to Meta and Google, from your own card.</p>
+        </div>
+        <div class="plans">
+          <div class="plan reveal">
+            <h3>Launch</h3>
+            <p class="plan__desc">For owner-operators ready for a steady flow of jobs.</p>
+            <p class="plan__price"><span>$1,500</span>/mo</p>
+            <ul>
+              <li><i data-lucide="check"></i> One ad platform (Meta or Google)</li>
+              <li><i data-lucide="check"></i> 1 landing page</li>
+              <li><i data-lucide="check"></i> Call tracking &amp; reporting</li>
+              <li><i data-lucide="check"></i> Monthly strategy call</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block">Get started</a>
+          </div>
+          <div class="plan plan--featured reveal">
+            <span class="plan__badge">Most popular</span>
+            <h3>Growth</h3>
+            <p class="plan__desc">For growing teams with trucks to keep busy.</p>
+            <p class="plan__price"><span>$2,800</span>/mo</p>
+            <ul>
+              <li><i data-lucide="check"></i> Meta + Google + Local Services Ads</li>
+              <li><i data-lucide="check"></i> Up to 5 service and city pages</li>
+              <li><i data-lucide="check"></i> Speed-to-lead automation</li>
+              <li><i data-lucide="check"></i> Review engine</li>
+              <li><i data-lucide="check"></i> Bi-weekly calls</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block">Book a strategy call</a>
+          </div>
+          <div class="plan reveal">
+            <h3>Dominate</h3>
+            <p class="plan__desc">For multi-location companies owning their market.</p>
+            <p class="plan__price"><span>Custom</span></p>
+            <ul>
+              <li><i data-lucide="check"></i> Everything in Growth</li>
+              <li><i data-lucide="check"></i> Local SEO for every location</li>
+              <li><i data-lucide="check"></i> Weekly creative production</li>
+              <li><i data-lucide="check"></i> Dedicated strategist</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions contractors ask us</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>How much should I spend on ads?</summary>
+            <p>Most home service companies start between $1,500 and $5,000 a month in ad spend, on top of our fee. We set the number in the audit, based on your average job value and how many jobs your crew can handle.</p>
+          </details>
+          <details>
+            <summary>How fast will I see leads?</summary>
+            <p>Campaigns go live within 14 days of kickoff, and most clients get their first calls in the first week after launch. Results improve over the first 60–90 days as we optimize.</p>
+          </details>
+          <details>
+            <summary>Do I own the ad accounts and pages?</summary>
+            <p>Yes. Ad accounts, tracking numbers, landing pages and data are set up in your name. If you leave, you keep everything.</p>
+          </details>
+          <details>
+            <summary>Do you lock me into a contract?</summary>
+            <p>No. All plans are month-to-month with 30 days' notice. We'd rather earn your business every month.</p>
+          </details>
+          <details>
+            <summary>Do you work with my competitors?</summary>
+            <p>No. We take one company per trade in each service area, so we're never bidding against ourselves for your customers.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--alt" id="contact">
+      <div class="container contact">
+        <div class="contact__copy reveal">
+          <span class="eyebrow">Free growth plan</span>
+          <h2>See how many jobs your market can give you</h2>
+          <p>Tell us about your business. Within one business day we'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.</p>
+          <ul class="contact__list">
+            <li><i data-lucide="check-circle-2"></i> No obligation, no hard sell</li>
+            <li><i data-lucide="check-circle-2"></i> We'll tell you if ads aren't a fit yet</li>
+            <li><i data-lucide="check-circle-2"></i> Availability checked for your trade and city</li>
+          </ul>
+        </div>
+        <form class="form reveal" id="lead-form" novalidate>
+          <div class="form__row">
+            <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+            <label>Company<input type="text" name="company" autocomplete="organization" required></label>
+          </div>
+          <div class="form__row">
+            <label>Trade
+              <select name="trade" required>
+                <option value="">Choose one</option>
+                <option>HVAC</option><option>Plumbing</option><option>Roofing</option>
+                <option>Electrical</option><option>Solar</option><option>Landscaping</option>
+                <option>Pest control</option><option>Remodeling</option><option>Other</option>
+              </select>
+            </label>
+            <label>City / service area<input type="text" name="city" required></label>
+          </div>
+          <div class="form__row">
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          </div>
+          <label>Monthly revenue
+            <select name="revenue">
+              <option>Under $30k</option><option selected>$30k – $100k</option>
+              <option>$100k – $300k</option><option>$300k+</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Get my free growth plan <i data-lucide="arrow-right"></i></button>
+          <p class="form__fine">We'll only use your details to send your plan.</p>
+          <div class="form__success" id="form-success" hidden>
+            <i data-lucide="party-popper"></i>
+            <h3>Thanks, you're on the list!</h3>
+            <p>We'll check availability in your area and send your plan within one business day.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Bastion Marketing home"><img src="assets/logo.svg" alt="Bastion" width="150" height="36"><span class="logo__sub">Marketing</span></a>
+        <p class="footer__about">Lead generation and paid ads for home service companies.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Meta ads</a><a href="#services">Google ads</a><a href="#services">Local SEO</a><a href="#services">Automation</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+        <a href="tel:+10000000000">(000) 000-0000</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Bastion Marketing. All rights reserved.</p>
+      <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

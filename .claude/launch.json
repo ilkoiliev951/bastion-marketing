@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "niche-sites", "runtimeExecutable": "python3", "runtimeArgs": ["sites/serve.py", "5178"], "port": 5178 }
+  ]
+}

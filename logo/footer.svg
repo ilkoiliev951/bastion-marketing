@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 64" width="230" height="64">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="-27" y1="-27" x2="27" y2="27">
+      <stop offset="0" stop-color="#f3f6f7"/><stop offset="1" stop-color="#f3f6f7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(32 32)">
+    <circle r="27" fill="none" stroke="url(#g)" stroke-width="2.2" opacity=".55"/>
+    <g stroke="url(#g)" stroke-width="4.2" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-19"/>
+      <line x1="0" y1="0" x2="16.5" y2="9.5"/>
+      <line x1="0" y1="0" x2="-16.5" y2="9.5"/>
+    </g>
+    <circle cx="0" cy="-19" r="4.2" fill="#f3f6f7"/>
+    <circle cx="16.5" cy="9.5" r="4.2" fill="#f3f6f7"/>
+    <circle cx="-16.5" cy="9.5" r="4.2" fill="#f3f6f7"/>
+    <circle r="5" fill="#0f171c" stroke="url(#g)" stroke-width="3"/>
+  </g>
+  <text x="74" y="43" font-family="Rubik, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="6" fill="#f3f6f7">AXIS</text>
+</svg>
