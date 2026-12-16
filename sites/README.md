@@ -4,7 +4,7 @@ One landing page per industry, each at its own path (`/dental/`, `/roofing/`, ..
 
 | Page | Live address (after deploy) | Local preview |
 |---|---|---|
-| Universal | bastionmarketing.com/ | http://localhost:5178/ |
+| HVAC (main page) | bastionmarketing.com/ | http://localhost:5178/ |
 | Dental | bastionmarketing.com/dental/ | http://localhost:5178/dental/ |
 | Roofing | bastionmarketing.com/roofing/ | http://localhost:5178/roofing/ |
 | Pest control | bastionmarketing.com/pest-control/ | http://localhost:5178/pest-control/ |
@@ -12,7 +12,7 @@ One landing page per industry, each at its own path (`/dental/`, `/roofing/`, ..
 | Med spa | bastionmarketing.com/medspa/ | http://localhost:5178/medspa/ |
 
 Every page has the same sections: **slider (3 niche photos) → VSL → testimonials → pricing → booking form**.
-The universal page also has an "Pick your industry" grid linking to each landing page.
+The main page (`niches/root.json`) is HVAC-only: it adds a **problems we solve** grid and an **objections FAQ**, hides the industry grid, and hides testimonials until a real one is added (items with `"placeholder": true` are never shown).
 
 ## Files
 

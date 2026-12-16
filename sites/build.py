@@ -77,7 +77,17 @@ def render_topbar(n):
 
 
 def render_header(n, site):
-    niche = "" if n["slug"] == "root" else f'<span class="logo__niche">{e(n["label"])}</span>'
+    show = n["slug"] != "root" or n.get("show_label")
+    niche = f'<span class="logo__niche">{e(n["label"])}</span>' if show else ""
+    links = [
+        ("industries", "Industries", n.get("industries")),
+        ("problems", "Problems we solve", n.get("problems")),
+        ("video", "Video", True),
+        ("results", "Results", publishable_reviews(n)),
+        ("pricing", "Pricing", True),
+        ("faq", "FAQ", n.get("faq")),
+    ]
+    nav = "\n        ".join(f'<a href="#{a}">{label}</a>' for a, label, on in links if on)
     return f"""
   <header class="header" id="top">
     <div class="container header__inner">
@@ -86,10 +96,7 @@ def render_header(n, site):
         {niche}
       </a>
       <nav class="nav" id="nav" aria-label="Main">
-        {'<a href="#industries">Industries</a>' if n.get("industries") else ""}
-        <a href="#video">Video</a>
-        <a href="#results">Results</a>
-        <a href="#pricing">Pricing</a>
+        {nav}
         <a href="#book" class="btn btn--primary nav__cta">{e(n["cta"])}</a>
       </nav>
       <a href="#book" class="btn btn--primary header__cta">{e(n["cta"])}</a>
@@ -200,10 +207,18 @@ def initials(name):
     return "".join(p[0] for p in parts[:2]).upper() or "★"
 
 
+def publishable_reviews(n):
+    """Testimonials that may go live. Items marked "placeholder" are never rendered."""
+    return [t for t in n.get("reviews", {}).get("items", []) if not t.get("placeholder")]
+
+
 def render_reviews(n):
     r = n["reviews"]
+    items = publishable_reviews(n)
+    if not items:
+        return ""
     cards = []
-    for t in r["items"]:
+    for t in items:
         example = '<span class="review__example">Example</span>' if t.get("example") else ""
         cards.append(f"""
           <figure class="review reveal">
@@ -225,6 +240,63 @@ def render_reviews(n):
           <p>{e(r["text"])}</p>
         </div>
         <div class="reviews">{"".join(cards)}</div>
+      </div>
+    </section>"""
+
+
+def render_problems(n):
+    p = n.get("problems")
+    if not p:
+        return ""
+    cards = []
+    for item in p["items"]:
+        cards.append(f"""
+          <article class="problem reveal">
+            <span class="problem__icon">{icon(item.get("icon", "alert-triangle"))}</span>
+            <h3>{e(item["title"])}</h3>
+            <p class="problem__pain">{e(item["pain"])}</p>
+            <p class="problem__fix"><b>What we do</b>{e(item["fix"])}</p>
+          </article>""")
+    return f"""
+    <section class="section" id="problems">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">{icon("wrench")} {e(p["eyebrow"])}</span>
+          <h2>{p["title"]}</h2>
+          <p>{e(p["text"])}</p>
+        </div>
+        <div class="problems">{"".join(cards)}</div>
+        <div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>
+      </div>
+    </section>"""
+
+
+def render_faq(n):
+    f = n.get("faq")
+    if not f:
+        return ""
+    groups = []
+    for g in f["groups"]:
+        qs = "".join(f"""
+            <details class="faq__item">
+              <summary>{e(q["q"])}<span class="faq__toggle" aria-hidden="true">{icon("plus")}</span></summary>
+              <div class="faq__answer"><p>{e(q["a"])}</p></div>
+            </details>""" for q in g["items"])
+        groups.append(f"""
+          <div class="faq__group reveal">
+            <h3 class="faq__title">{e(g["title"])}</h3>
+            {qs}
+          </div>""")
+    return f"""
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">{icon("message-circle-question")} {e(f["eyebrow"])}</span>
+          <h2>{f["title"]}</h2>
+          <p>{e(f["text"])}</p>
+        </div>
+        <div class="faq">{"".join(groups)}</div>
+        <div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>
       </div>
     </section>"""
 
@@ -303,7 +375,7 @@ def render_book(n, site):
 def render_footer(n, niches, site):
     links = []
     for other in niches:
-        label = "All industries" if other["slug"] == "root" else other["label"]
+        label = other["label"]
         current = ' aria-current="page"' if other["slug"] == n["slug"] else ""
         links.append(f'<a href="{site_link(other["slug"], n["slug"])}"{current}>{e(label)}</a>')
     return f"""
@@ -313,10 +385,7 @@ def render_footer(n, niches, site):
         <a href="#top" class="logo" aria-label="{e(site["brand"])} home"><img src="assets/img/logo.svg" alt="Bastion Marketing" width="214" height="26"></a>
         <p class="footer__about">{e(n["footer_about"])}</p>
       </div>
-      <div>
-        <h4>Industries</h4>
-        {"".join(links)}
-      </div>
+      {"" if n.get("hide_industries") else f'<div><h4>Industries</h4>{"".join(links)}</div>'}
       <div>
         <h4>Contact</h4>
         <a href="mailto:{e(site["email"])}">{e(site["email"])}</a>
@@ -359,9 +428,11 @@ def render_page(n, niches, site):
   <main>
 {render_slider(n)}
 {render_industries(n, niches, site)}
+{render_problems(n)}
 {render_vsl(n)}
 {render_reviews(n)}
 {render_pricing(n)}
+{render_faq(n)}
 {render_book(n, site)}
   </main>
 {render_footer(n, niches, site)}

@@ -1,130 +1,222 @@
 {
   "slug": "root",
-  "label": "Local Business",
-  "title": "Bastion Marketing — Paid Ads & Lead Generation for Local Businesses",
-  "description": "Bastion Marketing runs Meta ads, Google ads and follow-up systems for dental practices, roofers, pest control companies, solar installers and med spas.",
-  "cta": "Book a strategy call",
+  "label": "HVAC",
+  "show_label": true,
+  "hide_industries": true,
+  "title": "Bastion Marketing — Lead Generation for HVAC Companies",
+  "description": "Exclusive AC, furnace and heat pump leads for HVAC contractors. Google ads, Meta ads, Google Maps visibility and missed-call follow-up. Month-to-month, you own everything.",
+  "cta": "Get my free HVAC growth plan",
   "topbar": {
-    "text": "We work with <strong>one business per industry, per city</strong>. Check if your area is still open.",
+    "text": "We work with <strong>one HVAC company per service area</strong>. Check if yours is still open.",
     "link": "Check availability"
   },
   "slides": [
     {
-      "image": "https://images.unsplash.com/photo-1635424709870-cdc6e64f0e20",
-      "alt": "Two roofers working on a roof",
-      "position": "center 30%",
-      "icon": "target",
-      "eyebrow": "Paid ads for local businesses",
-      "title": "More customers. <span class=\"accent\">Fewer empty days</span> on the calendar.",
-      "text": "We run Meta ads, Google ads and instant follow-up for service businesses, so leads turn into booked jobs and appointments."
+      "image": "https://images.unsplash.com/photo-1628133287836-40bd5453bed1",
+      "alt": "White house with a green lawn and trees",
+      "position": "center",
+      "icon": "thermometer-snowflake",
+      "eyebrow": "Lead generation for HVAC companies",
+      "title": "Booked AC and furnace jobs <span class=\"accent\">all year</span>, not just in a heatwave.",
+      "text": "Exclusive leads from homeowners in your service area who need a repair, a replacement or a tune-up. Sent to your phone in real time, never sold to anyone else."
     },
     {
-      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09",
-      "alt": "Modern dental office with chair and equipment",
+      "image": "https://images.unsplash.com/photo-1779941373840-a93f6e0d5db0",
+      "alt": "Grey metal roof on a house with white siding and a dormer window",
       "position": "center",
-      "icon": "layers",
-      "eyebrow": "Built for your industry",
-      "title": "One system, <span class=\"accent\">tuned for your trade</span>.",
-      "text": "Dental, roofing, pest control, solar and med spas each get offers, ads and pages built for how their customers buy."
+      "icon": "phone-call",
+      "eyebrow": "Stop paying for shared leads",
+      "title": "Your leads, <span class=\"accent\">not HomeAdvisor's</span>.",
+      "text": "Stop racing four other contractors to the same Angi or Thumbtack lead. We build your own lead flow from Google, Google Maps and Facebook, in your name."
     },
     {
-      "image": "https://images.unsplash.com/photo-1655300256335-beef51a914fe",
-      "alt": "House with solar panels on the roof",
+      "image": "https://images.unsplash.com/photo-1761472823286-9f6093ed6663",
+      "alt": "Rainbow over a suburban neighborhood",
       "position": "center",
-      "icon": "key-round",
-      "eyebrow": "You own everything",
-      "title": "Your ads, your data, <span class=\"accent\">your growth</span>.",
-      "text": "Ad accounts, landing pages and leads are set up in your name. Month-to-month, no lock-in."
+      "icon": "calendar-check",
+      "eyebrow": "Fill the shoulder seasons",
+      "title": "Keep your techs busy <span class=\"accent\">in spring and fall</span>.",
+      "text": "Tune-up, maintenance plan and replacement campaigns for the slow months, so you aren't laying people off between the rushes."
     }
   ],
-  "checks": ["One partner per industry, per city", "Month-to-month", "You own the ad accounts"],
-  "industries": {
-    "eyebrow": "Industries",
-    "title": "Pick your industry",
-    "text": "Each industry has its own page with the offers, results and pricing that fit it."
+  "checks": ["One HVAC company per service area", "Month-to-month, no long contract", "You own the ad accounts and every lead"],
+  "problems": {
+    "eyebrow": "Problems we solve",
+    "title": "Sound <span class=\"accent\">familiar</span>?",
+    "text": "These are the things HVAC owners tell us when marketing isn't working. Here's how we deal with each one.",
+    "items": [
+      {
+        "icon": "sun-snow",
+        "title": "Feast or famine seasons",
+        "pain": "Slammed in the summer and winter rush, then phones go quiet in spring and fall while payroll keeps running.",
+        "fix": "Shoulder-season campaigns for tune-ups, maintenance plans and planned replacements, turned up when emergency calls drop off."
+      },
+      {
+        "icon": "users",
+        "title": "Shared leads from HomeAdvisor, Angi and Thumbtack",
+        "pain": "You pay for a lead that went to four other contractors, then race them on price.",
+        "fix": "Leads from your own ads and your own Google profile. Every lead is yours alone, and you stop renting your pipeline."
+      },
+      {
+        "icon": "filter",
+        "title": "Price shoppers and junk leads",
+        "pain": "Tire-kickers, wrong service areas and people who only want the cheapest quote.",
+        "fix": "Ads targeted to your service area and the jobs you want (replacements, heat pumps, maintenance plans), with qualifying questions before the lead reaches you."
+      },
+      {
+        "icon": "phone-missed",
+        "title": "Missed calls and after-hours emergencies",
+        "pain": "A no-heat call at 9pm goes to voicemail and the homeowner calls the next company on the list.",
+        "fix": "Instant text-back on missed calls and new leads, day and night, so the homeowner hears from you first."
+      },
+      {
+        "icon": "map-pin",
+        "title": "Invisible on Google Maps",
+        "pain": "People search \"AC repair near me\" and see three competitors in the map pack, not you.",
+        "fix": "Google Business Profile clean-up and a steady flow of review requests to past customers, alongside Google search ads."
+      },
+      {
+        "icon": "building-2",
+        "title": "Outspent by the big franchises",
+        "pain": "National brands with huge budgets own the top of Google and the local radio.",
+        "fix": "Tight local targeting and offers that play up what you have and they don't: the owner on the job, local techs, fast response."
+      }
+    ]
   },
   "vsl": {
     "eyebrow": "Watch first",
-    "title": "How we turn ad spend into booked customers",
-    "text": "A short walkthrough of the system we build for every client: ads, landing page, follow-up and reviews.",
-    "video_title": "The Bastion growth system in 10 minutes",
+    "title": "How we turn ad spend into booked HVAC jobs",
+    "text": "A short walkthrough of the system we build for HVAC companies: ads, landing page, instant follow-up and reviews.",
+    "video_title": "The Bastion HVAC growth system",
     "duration": "10 min",
     "embed": "",
     "points": [
-      "Why most local businesses waste money on ads",
-      "The four parts every profitable campaign needs",
-      "How we decide if ads will work for you before you spend"
+      "Why shared-lead sites keep HVAC companies stuck",
+      "How to keep crews busy between the summer and winter rush",
+      "How we check if ads will work in your area before you spend"
     ]
   },
   "reviews": {
     "eyebrow": "Results",
-    "title": "What our clients say",
-    "text": "Feedback from the businesses we work with.",
+    "title": "What HVAC owners say",
+    "text": "Feedback from the HVAC companies we work with.",
+    "_note": "PLACEHOLDERS: this section stays hidden until at least one item has \"placeholder\": false (or the key removed). Only add real client quotes and real results.",
     "items": [
       {
-        "quote": "Every lead is ours alone and gets answered in seconds. It's the first marketing we've paid for that we can actually measure.",
-        "name": "Owner",
-        "role": "Roofing company",
-        "result": "34 inspections in month 2",
-        "example": true
-      },
-      {
-        "quote": "We went from a few new patients a week to a full hygiene schedule within three months.",
-        "name": "Practice owner",
-        "role": "Dental practice, 2 locations",
-        "result": "+40 new patients / month",
-        "example": true
-      },
-      {
-        "quote": "Our calendar is booked two weeks ahead, and clients come back on schedule thanks to the rebooking texts.",
-        "name": "Owner",
-        "role": "Medical spa",
-        "result": "+70 consults / month",
-        "example": true
+        "quote": "[Real quote from an HVAC client]",
+        "name": "[Client name or 'Owner']",
+        "role": "[Company type and city]",
+        "result": "[Real, measurable result]",
+        "placeholder": true
       }
     ]
   },
   "pricing": {
     "title": "Simple plans. No long contracts.",
-    "text": "Management fee only. Your ad budget is paid straight to Meta and Google from your own card. Industry pages show exact plans.",
-    "note": "Prices vary by industry. Pick your industry above for exact plans.",
+    "text": "A flat management fee. Your ad budget is paid straight to Google and Meta from your own card, so you always see exactly what was spent.",
+    "note": "Cancel any month. Ad spend is separate and paid directly to the platforms.",
     "plans": [
       {
         "name": "Launch",
-        "desc": "For owner-operators ready for a steady flow of customers.",
+        "desc": "For owner-operators who want a steady flow of service calls.",
         "price": "From $1,500",
         "period": "mo",
-        "features": ["One ad platform (Meta or Google)", "1 landing page", "Call tracking & reporting", "Monthly strategy call"],
+        "features": ["Google search ads for your service area", "1 HVAC landing page", "Call tracking & monthly report", "Monthly strategy call"],
         "cta": "Get started"
       },
       {
         "name": "Growth",
-        "desc": "For growing teams with schedules to fill.",
+        "desc": "For shops with several trucks to keep busy all year.",
         "price": "From $2,800",
         "period": "mo",
-        "features": ["Meta + Google ads", "Multiple landing pages", "Instant SMS follow-up", "Review engine", "Bi-weekly calls"],
+        "features": ["Google + Meta ads", "Shoulder-season tune-up & replacement campaigns", "Instant missed-call text-back", "Google profile & review requests", "Bi-weekly calls"],
         "cta": "Book a strategy call",
         "featured": true
       },
       {
         "name": "Dominate",
-        "desc": "For multi-location businesses.",
+        "desc": "For multi-location HVAC companies.",
         "price": "Custom",
         "period": "",
-        "features": ["Everything in Growth", "Campaigns for every location", "Weekly creative production", "Dedicated strategist"],
+        "features": ["Everything in Growth", "Campaigns for every location", "Weekly ad creative", "Dedicated strategist"],
         "cta": "Talk to us"
       }
     ]
   },
-  "book": {
-    "eyebrow": "Free growth plan",
-    "title": "See how many customers your market can give you",
-    "text": "Tell us about your business. We'll send a short video audit of your current ads, Google profile and website, plus a 90-day plan.",
-    "points": ["No obligation, no hard sell", "Availability checked for your industry and city", "We'll tell you honestly if ads aren't a fit yet"],
-    "business_label": "Business name",
-    "type_label": "Industry",
-    "type_options": ["Dental", "Roofing", "Pest control", "Solar", "Med spa", "Other home service"],
-    "button": "Get my free growth plan"
+  "faq": {
+    "eyebrow": "Straight answers",
+    "title": "Questions HVAC owners <span class=\"accent\">ask us first</span>",
+    "text": "The honest answers to what we hear on almost every call.",
+    "groups": [
+      {
+        "title": "About your business",
+        "items": [
+          {
+            "q": "I get enough work from word of mouth. Why would I need this?",
+            "a": "Referrals are the best leads you'll get, and we won't touch them. The problem is you can't turn them up when the schedule goes quiet, and they slow down when a past customer moves or forgets your name. Paid leads and a strong Google profile give you a second source you control."
+          },
+          {
+            "q": "We're too busy to take on more work.",
+            "a": "Most HVAC companies are too busy for two seasons and too quiet for the other two. We aim the ads at the slow months and at the jobs you actually want, like replacements and maintenance plans, instead of more of what you already have. If you're booked out year-round, we'll tell you this isn't the right time."
+          },
+          {
+            "q": "I can't afford a marketing agency right now.",
+            "a": "Then start small. The Launch plan runs one channel in your service area, you set the ad budget, and you can stop any month. On the free call we'll look at your average job value and tell you honestly whether the numbers make sense before you spend a dollar."
+          },
+          {
+            "q": "I already pay for HomeAdvisor, Angi or Thumbtack.",
+            "a": "Keep them while we build your own lead flow. The difference is that our leads come from your own ads and your own Google profile, so nobody else gets them, and you're not paying a marketplace for every customer forever."
+          },
+          {
+            "q": "We miss calls after hours and on weekends.",
+            "a": "Every missed call and new form gets an instant text back, so the homeowner knows you'll call and doesn't move on to the next company. You still decide when you call back."
+          },
+          {
+            "q": "How do we compete with the big franchises?",
+            "a": "By not playing their game. We keep your ads tight to the towns you actually serve and lead with what a local shop has: the owner answers, the techs live nearby, and you show up fast."
+          }
+        ]
+      },
+      {
+        "title": "About working with us",
+        "items": [
+          {
+            "q": "We got burned by a marketing agency before.",
+            "a": "That's the most common thing we hear. So you own the ad accounts, the landing pages and every lead from day one. You see every dollar spent and every lead that came in. If we're not earning our fee, you can leave any month and take everything with you."
+          },
+          {
+            "q": "Do you lock me into a long contract?",
+            "a": "No. Plans are month-to-month. There's no 6 or 12-month commitment. Cancel any month."
+          },
+          {
+            "q": "Do you guarantee results?",
+            "a": "We won't promise you a number of jobs before we've seen your market. Anyone who does is guessing. What we do promise: no long contract, full transparency on spend and leads, and an honest answer on the first call if we don't think ads will work for you."
+          },
+          {
+            "q": "How much does it cost, really?",
+            "a": "A flat monthly management fee (plans are listed above), plus the ad budget you choose, paid straight to Google and Meta from your own card. Nothing marked up on your ad spend, because it never passes through us."
+          },
+          {
+            "q": "How fast will we see leads?",
+            "a": "Paid ads can start bringing in calls soon after they go live. Google Maps rankings and reviews build more slowly, over months. On the call we'll give you a realistic timeline for your area and season."
+          },
+          {
+            "q": "Do you work with other HVAC companies near me?",
+            "a": "No. We take one HVAC company per service area, so we're never running ads against our own client. Fill in the form to check if your area is still open."
+          }
+        ]
+      }
+    ]
   },
-  "footer_about": "Paid ads and lead generation for dental practices, roofers, pest control companies, solar installers and med spas."
+  "book": {
+    "eyebrow": "Free HVAC growth plan",
+    "title": "See how many HVAC jobs your area can give you",
+    "text": "Tell us about your company. We'll send a short video audit of your Google profile, website and any ads you're running, plus a 90-day plan for your slow season.",
+    "points": ["No obligation, no hard sell", "We check if your service area is still open", "We'll tell you honestly if ads aren't a fit yet"],
+    "business_label": "Company name",
+    "type_label": "What you do most",
+    "type_options": ["Residential HVAC", "Commercial HVAC", "Residential + commercial", "Mostly installs / replacements", "Mostly service & repair"],
+    "button": "Get my free HVAC growth plan"
+  },
+  "footer_about": "Lead generation for HVAC companies: Google ads, Meta ads, Google Maps visibility and instant follow-up for heating and cooling contractors."
 }

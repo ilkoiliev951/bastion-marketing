@@ -360,12 +360,39 @@ html { background:
 /* Footer */
 .footer__grid a:not(.logo):hover, .footer__grid a[aria-current], .footer__bottom a:hover { color: var(--accent-ink); }
 
+
+/* Problems we solve (cards) */
+.problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.problem { display: flex; flex-direction: column; padding: 1.8rem; background: rgba(255,255,255,.75); backdrop-filter: blur(4px); border: 1px solid var(--zinc-200); border-radius: var(--radius-xl); transition: border-color .3s, box-shadow .3s; }
+.problem:hover { border-color: rgba(var(--accent-rgb), .4); box-shadow: var(--shadow); }
+.problem__icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 1.1rem; border-radius: 12px; color: var(--white); background: linear-gradient(135deg, var(--accent-ink), var(--accent)); box-shadow: 0 8px 20px -10px rgba(var(--accent-rgb), .9); }
+.problem__icon svg { width: 20px; height: 20px; }
+.problem h3 { margin-bottom: .6rem; }
+.problem__pain { color: var(--zinc-500); font-size: .93rem; font-weight: 300; }
+.problem__fix { margin: auto 0 0; padding-top: 1rem; border-top: 1px solid var(--zinc-200); color: var(--zinc-700); font-size: .93rem; }
+.problem__fix b { display: block; margin-bottom: .3rem; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+
+/* FAQ / objections (native <details> accordion) */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+.faq__group { background: rgba(255,255,255,.8); border: 1px solid var(--zinc-200); border-radius: var(--radius-xl); padding: .6rem 1.6rem 1rem; }
+.faq__title { margin: 1rem 0 .4rem; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.faq__item { border-top: 1px solid var(--zinc-200); }
+.faq__item:first-of-type { border-top: 0; }
+.faq__item summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.05rem 0; cursor: pointer; list-style: none; font-weight: 500; font-size: 1rem; letter-spacing: -.01em; color: var(--zinc-950); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:hover { color: var(--accent-ink); }
+.faq__toggle { flex-shrink: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--zinc-200); color: var(--accent-ink); transition: transform .3s var(--ease), background .2s; }
+.faq__toggle svg { width: 14px; height: 14px; }
+.faq__item[open] .faq__toggle { transform: rotate(45deg); background: rgba(var(--accent-rgb), .1); }
+.faq__answer p { margin: 0 0 1.1rem; color: var(--zinc-600); font-size: .95rem; font-weight: 300; line-height: 1.7; }
+
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Responsive */
 @media (max-width: 1080px) {
+  .problems { grid-template-columns: 1fr 1fr; }
   .industries { grid-template-columns: repeat(3, 1fr); }
   .plans { grid-template-columns: repeat(2, 1fr); }
   .plan--featured { order: -1; grid-column: 1 / -1; }
@@ -383,6 +410,7 @@ html { background:
   .nav a:not(.btn) { padding: .85rem 0; border-bottom: 1px solid var(--zinc-100); font-size: 1rem; color: var(--zinc-800); font-weight: 500; }
   .nav__cta { display: inline-flex; margin-top: 1rem; }
   .book { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: 1fr; }
   .vsl__points { grid-template-columns: 1fr; }
   .vsl__points li + li { border-left: 0; border-top: 1px solid var(--zinc-200); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
@@ -416,7 +444,8 @@ html { background:
   .vsl__play svg { width: 22px; height: 22px; }
   .vsl__meta { display: none; }
   .vsl__soon { top: calc(50% + 44px); }
-  .reviews, .plans, .form__row { grid-template-columns: 1fr; }
+  .reviews, .plans, .form__row, .problems { grid-template-columns: 1fr; }
+  .faq__group { padding: .4rem 1.1rem .8rem; }
   .review:nth-child(3) { grid-column: auto; }
   .review { padding: 1.6rem; }
   .plan { padding: 1.8rem; }
