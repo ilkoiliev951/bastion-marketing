@@ -388,6 +388,15 @@ html { background:
 .faq__answer p { margin: 0 0 1.1rem; color: var(--zinc-600); font-size: .95rem; font-weight: 300; line-height: 1.7; }
 
 
+/* Icon card grids ("What we run", "Why HVAC only") */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.card { display: flex; flex-direction: column; padding: 1.6rem; background: rgba(255,255,255,.75); backdrop-filter: blur(4px); border: 1px solid var(--zinc-200); border-radius: var(--radius-xl); transition: border-color .3s, box-shadow .3s; }
+.card:hover { border-color: rgba(var(--accent-rgb), .4); box-shadow: var(--shadow); }
+.card h3 { margin-bottom: .5rem; }
+.card p { margin: 0; color: var(--zinc-500); font-size: .93rem; font-weight: 300; }
+@media (max-width: 1080px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
 /* Booking emphasis: the main "book a call" buttons get a soft accent halo */
 .btn--book { position: relative; font-weight: 600; }
 .btn--book::after { content: ""; position: absolute; inset: -4px; border-radius: calc(var(--radius-sm) + 4px); border: 1px solid rgba(var(--accent-rgb), .35); pointer-events: none; transition: inset .3s var(--ease), opacity .3s; }

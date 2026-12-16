@@ -95,6 +95,8 @@ def render_header(n, site):
         ("pricing", "Pricing", True),
         ("faq", "FAQ", n.get("faq")),
     ]
+    if n.get("nav"):  # a page can list its own menu: [["anchor", "Label"], ...]
+        links = [(a, label, True) for a, label in n["nav"]]
     nav = "\n        ".join(f'<a href="#{a}">{label}</a>' for a, label, on in links if on)
     return f"""
   <header class="header" id="top">
@@ -277,6 +279,30 @@ def render_problems(n):
         {"" if n.get("bands", {}).get("problems") else f'<div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>'}
       </div>
     </section>{render_band(n, "problems")}"""
+
+
+def render_cards(n, key, alt=False):
+    """A titled grid of icon cards (used for "What we run" and "Why HVAC only")."""
+    c = n.get(key)
+    if not c:
+        return ""
+    cards = "".join(f"""
+          <article class="card reveal">
+            <span class="problem__icon">{icon(item.get("icon", "check"))}</span>
+            <h3>{e(item["title"])}</h3>
+            <p>{e(item["text"])}</p>
+          </article>""" for item in c["items"])
+    return f"""
+    <section class="section{' section--alt' if alt else ''}" id="{key}">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">{icon("sparkles")} {e(c["eyebrow"])}</span>
+          <h2>{c["title"]}</h2>
+          <p>{e(c["text"])}</p>
+        </div>
+        <div class="cards">{cards}</div>
+      </div>
+    </section>"""
 
 
 def render_band(n, key):
@@ -471,7 +497,9 @@ def render_page(n, niches, site):
   <main>
 {render_slider(n)}
 {render_industries(n, niches, site)}
+{render_cards(n, "services")}
 {render_problems(n)}
+{render_cards(n, "why", alt=True)}
 {render_vsl(n)}
 {render_reviews(n)}
 {render_pricing(n)}
