@@ -125,9 +125,94 @@
     $$(".reveal").forEach((el) => el.classList.add("is-visible"));
   }
 
+  /* ---------- Booking: Calendly (lazy) with fallback to the form ---------- */
+  // UTM parameters on this page are passed on to Calendly and to the form.
+  const utm = [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"));
+  const CAL = document.body.dataset.calendly || ""; // empty while the placeholder link is set
+  const withUtm = (u) => {
+    const url = new URL(u);
+    utm.forEach(([k, v]) => url.searchParams.set(k, v));
+    return url.toString();
+  };
+  let calReady = null;
+  const loadCalendly = () => calReady || (calReady = new Promise((resolve, reject) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://assets.calendly.com/assets/external/widget.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = "https://assets.calendly.com/assets/external/widget.js";
+    js.async = true;
+    js.onload = () => (window.Calendly ? resolve(window.Calendly) : reject());
+    js.onerror = reject;
+    document.head.appendChild(js);
+  }));
+
+  const inline = $("#calendly-inline");
+  const startInline = () => {
+    if (!inline || inline.dataset.started) return;
+    inline.dataset.started = "1";
+    loadCalendly().then((Calendly) => {
+      inline.innerHTML = "";
+      Calendly.initInlineWidget({ url: withUtm(inline.dataset.url), parentElement: inline });
+    }).catch(() => {
+      // Calendly unreachable: show the call-back form instead.
+      inline.hidden = true;
+      const alt = $(".book__alt");
+      if (alt) alt.open = true;
+    });
+  };
+  if (inline) {
+    if ("IntersectionObserver" in window) {
+      const calIo = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { startInline(); calIo.disconnect(); }
+      }, { rootMargin: "800px 0px" });
+      calIo.observe(inline);
+    } else {
+      startInline();
+    }
+  }
+
+  // Every "#book" button opens the Calendly popup when a real link is set;
+  // otherwise it keeps its default behaviour (scroll to the booking form).
+  if (CAL) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href="#book"]');
+      if (!a || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      setMenu(false);
+      loadCalendly()
+        .then((Calendly) => Calendly.initPopupWidget({ url: withUtm(CAL) }))
+        .catch(() => $("#book").scrollIntoView({ behavior: "smooth" }));
+    });
+  }
+
+  /* ---------- Sticky booking bar (mobile) ---------- */
+  const sticky = $("#stickycta");
+  if (sticky && "IntersectionObserver" in window) {
+    const hero = $(".slider"), book = $("#book"), footer = $(".footer");
+    const state = new Map();
+    const update = () => {
+      const show = state.get(hero) === false && !state.get(book) && !state.get(footer);
+      sticky.classList.toggle("is-shown", show);
+      sticky.setAttribute("aria-hidden", String(!show));
+      $("a", sticky).tabIndex = show ? 0 : -1;
+    };
+    const stickyIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => state.set(en.target, en.isIntersecting));
+      update();
+    });
+    [hero, book, footer].filter(Boolean).forEach((el) => stickyIo.observe(el));
+  }
+
   /* ---------- Booking form (front-end only) ---------- */
   const form = $("#lead-form");
   if (form) {
+    utm.forEach(([k, v]) => {
+      const input = document.createElement("input");
+      input.type = "hidden"; input.name = k; input.value = v;
+      form.appendChild(input);
+    });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       let ok = true;

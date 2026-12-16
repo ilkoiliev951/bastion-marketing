@@ -3,12 +3,14 @@
   "label": "HVAC",
   "show_label": true,
   "hide_industries": true,
+  "_calendly_note": "Your Calendly event link. While it still contains YOUR-LINK, every booking button scrolls to the form instead of opening Calendly. Change it, run python3 build.py, push.",
+  "calendly_url": "https://calendly.com/YOUR-LINK/15min",
   "title": "Bastion Marketing — Lead Generation for HVAC Companies",
   "description": "Exclusive AC, furnace and heat pump leads for HVAC contractors. Google ads, Meta ads, Google Maps visibility and missed-call follow-up. Month-to-month, you own everything.",
-  "cta": "Get my free HVAC growth plan",
+  "cta": "Book a free 15-min call",
   "topbar": {
     "text": "We work with <strong>one HVAC company per service area</strong>. Check if yours is still open.",
-    "link": "Check availability"
+    "link": "Book a free call"
   },
   "slides": [
     {
@@ -39,7 +41,11 @@
       "text": "Tune-up, maintenance plan and replacement campaigns for the slow months, so you aren't laying people off between the rushes."
     }
   ],
-  "checks": ["One HVAC company per service area", "Month-to-month, no long contract", "You own the ad accounts and every lead"],
+  "checks": [
+    "One HVAC company per service area",
+    "Month-to-month, no long contract",
+    "You own the ad accounts and every lead"
+  ],
   "problems": {
     "eyebrow": "Problems we solve",
     "title": "Sound <span class=\"accent\">familiar</span>?",
@@ -121,7 +127,12 @@
         "desc": "For owner-operators who want a steady flow of service calls.",
         "price": "From $1,500",
         "period": "mo",
-        "features": ["Google search ads for your service area", "1 HVAC landing page", "Call tracking & monthly report", "Monthly strategy call"],
+        "features": [
+          "Google search ads for your service area",
+          "1 HVAC landing page",
+          "Call tracking & monthly report",
+          "Monthly strategy call"
+        ],
         "cta": "Get started"
       },
       {
@@ -129,7 +140,13 @@
         "desc": "For shops with several trucks to keep busy all year.",
         "price": "From $2,800",
         "period": "mo",
-        "features": ["Google + Meta ads", "Shoulder-season tune-up & replacement campaigns", "Instant missed-call text-back", "Google profile & review requests", "Bi-weekly calls"],
+        "features": [
+          "Google + Meta ads",
+          "Shoulder-season tune-up & replacement campaigns",
+          "Instant missed-call text-back",
+          "Google profile & review requests",
+          "Bi-weekly calls"
+        ],
         "cta": "Book a strategy call",
         "featured": true
       },
@@ -138,7 +155,12 @@
         "desc": "For multi-location HVAC companies.",
         "price": "Custom",
         "period": "",
-        "features": ["Everything in Growth", "Campaigns for every location", "Weekly ad creative", "Dedicated strategist"],
+        "features": [
+          "Everything in Growth",
+          "Campaigns for every location",
+          "Weekly ad creative",
+          "Dedicated strategist"
+        ],
         "cta": "Talk to us"
       }
     ]
@@ -209,14 +231,48 @@
     ]
   },
   "book": {
-    "eyebrow": "Free HVAC growth plan",
-    "title": "See how many HVAC jobs your area can give you",
-    "text": "Tell us about your company. We'll send a short video audit of your Google profile, website and any ads you're running, plus a 90-day plan for your slow season.",
-    "points": ["No obligation, no hard sell", "We check if your service area is still open", "We'll tell you honestly if ads aren't a fit yet"],
+    "eyebrow": "Book a free 15-min call",
+    "title": "Book your free HVAC growth call",
+    "text": "15 minutes on the phone. We look at your Google profile, website and any ads you're running, check your service area is still open, and send you a 90-day plan for your slow season afterwards.",
+    "points": [
+      "Pick a time that suits you",
+      "No obligation, no hard sell",
+      "We'll tell you honestly if ads aren't a fit yet"
+    ],
     "business_label": "Company name",
     "type_label": "What you do most",
-    "type_options": ["Residential HVAC", "Commercial HVAC", "Residential + commercial", "Mostly installs / replacements", "Mostly service & repair"],
-    "button": "Get my free HVAC growth plan"
+    "type_options": [
+      "Residential HVAC",
+      "Commercial HVAC",
+      "Residential + commercial",
+      "Mostly installs / replacements",
+      "Mostly service & repair"
+    ],
+    "button": "Request my free call",
+    "alt_label": "Prefer we call you? Leave your details"
   },
-  "footer_about": "Lead generation for HVAC companies: Google ads, Meta ads, Google Maps visibility and instant follow-up for heating and cooling contractors."
+  "footer_about": "Lead generation for HVAC companies: Google ads, Meta ads, Google Maps visibility and instant follow-up for heating and cooling contractors.",
+  "sticky_cta": {
+    "note": "15 min · free · no obligation"
+  },
+  "bands": {
+    "problems": {
+      "title": "Want to know which of these is <span class=\"accent\">costing you jobs</span>?",
+      "text": "Book a free 15-minute call. We'll look at your Google profile, website and ads with you and tell you where the leaks are.",
+      "points": [
+        "15 minutes",
+        "No obligation",
+        "We check your service area is still open"
+      ]
+    },
+    "faq": {
+      "title": "Still have questions? <span class=\"accent\">Ask us directly</span>.",
+      "text": "A short call with a real person, not a sales script. If ads aren't a fit for your company yet, we'll tell you.",
+      "points": [
+        "Free 15-minute call",
+        "Month-to-month if you go ahead",
+        "One HVAC company per area"
+      ]
+    }
+  }
 }

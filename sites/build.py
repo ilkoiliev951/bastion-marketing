@@ -47,6 +47,14 @@ STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
 
 
+def calendly_url(n):
+    """The page's Calendly link, or "" while it is unset or still the placeholder."""
+    url = n.get("calendly_url", "").strip()
+    if not url.startswith("https://calendly.com/") or "YOUR-LINK" in url:
+        return ""
+    return url
+
+
 def page_path(slug):
     """Where a page lives: the main page at /, every niche at /<slug>/."""
     return "" if slug == "root" else f"{slug}/"
@@ -97,9 +105,9 @@ def render_header(n, site):
       </a>
       <nav class="nav" id="nav" aria-label="Main">
         {nav}
-        <a href="#book" class="btn btn--primary nav__cta">{e(n["cta"])}</a>
+        <a href="#book" class="btn btn--primary btn--book nav__cta">{icon("calendar-check")} {e(n["cta"])}</a>
       </nav>
-      <a href="#book" class="btn btn--primary header__cta">{e(n["cta"])}</a>
+      <a href="#book" class="btn btn--primary btn--book header__cta">{icon("calendar-check")} {e(n["cta"])}</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -121,7 +129,7 @@ def render_slider(n):
           <{tag} class="slide__title">{s["title"]}</{tag}>
           <p class="slide__sub">{e(s["text"])}</p>
           <div class="slide__ctas">
-            <a href="#book" class="btn btn--primary btn--lg">{e(s.get("cta", n["cta"]))} {icon("arrow-right")}</a>
+            <a href="#book" class="btn btn--primary btn--lg btn--book">{e(s.get("cta", n["cta"]))} {icon("arrow-right")}</a>
             <a href="#video" class="btn btn--ghost btn--lg">{icon("play-circle")} Watch the video</a>
           </div>
         </div>
@@ -266,9 +274,41 @@ def render_problems(n):
           <p>{e(p["text"])}</p>
         </div>
         <div class="problems">{"".join(cards)}</div>
-        <div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>
+        {"" if n.get("bands", {}).get("problems") else f'<div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>'}
+      </div>
+    </section>{render_band(n, "problems")}"""
+
+
+def render_band(n, key):
+    """A booking call-to-action band, placed after a section."""
+    b = n.get("bands", {}).get(key)
+    if not b:
+        return ""
+    points = "".join(f"<li>{icon('check')} {e(p)}</li>" for p in b.get("points", []))
+    return f"""
+    <section class="band" aria-label="Book a call">
+      <div class="container">
+        <div class="band__card reveal">
+          <div class="band__copy">
+            <h2>{b["title"]}</h2>
+            <p>{e(b["text"])}</p>
+            <ul class="band__points">{points}</ul>
+          </div>
+          <a href="#book" class="btn btn--primary btn--lg btn--book band__btn">{icon("calendar-check")} {e(b.get("button", n["cta"]))}</a>
+        </div>
       </div>
     </section>"""
+
+
+def render_sticky(n):
+    s = n.get("sticky_cta")
+    if not s:
+        return ""
+    return f"""
+  <div class="stickycta" id="stickycta" aria-hidden="true">
+    <a href="#book" class="btn btn--primary btn--lg btn--block btn--book" tabindex="-1">{icon("calendar-check")} {e(s.get("button", n["cta"]))}</a>
+    <span>{e(s["note"])}</span>
+  </div>"""
 
 
 def render_faq(n):
@@ -296,9 +336,9 @@ def render_faq(n):
           <p>{e(f["text"])}</p>
         </div>
         <div class="faq">{"".join(groups)}</div>
-        <div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>
+        {"" if n.get("bands", {}).get("faq") else f'<div class="vsl__cta"><a href="#book" class="btn btn--primary btn--lg">{e(n["cta"])} {icon("arrow-right")}</a></div>'}
       </div>
-    </section>"""
+    </section>{render_band(n, "faq")}"""
 
 
 def render_pricing(n):
@@ -333,6 +373,7 @@ def render_pricing(n):
 
 def render_book(n, site):
     b = n["book"]
+    cal = calendly_url(n)
     points = "".join(f"<li>{icon('check-circle-2')} {e(p)}</li>" for p in b["points"])
     options = "".join(f"<option>{e(o)}</option>" for o in b["type_options"])
     return f"""
@@ -344,7 +385,8 @@ def render_book(n, site):
           <p>{e(b["text"])}</p>
           <ul class="book__list">{points}</ul>
         </div>
-        <form class="form reveal" id="lead-form" data-endpoint="{e(site.get("form_endpoint", ""))}" novalidate>
+        {f'<div class="book__right reveal"><div class="book__cal" id="calendly-inline" data-url="{e(cal)}"><p class="book__cal-loading">Loading available times…</p></div><details class="book__alt"><summary>{e(b.get("alt_label", "Prefer we call you? Leave your details"))}</summary>' if cal else ""}
+        <form class="form{"" if cal else " reveal"}" id="lead-form" data-endpoint="{e(site.get("form_endpoint", ""))}" novalidate>
           <input type="hidden" name="niche" value="{e(n["slug"])}">
           <div class="form__row">
             <label>Your name<input type="text" name="name" autocomplete="name" required></label>
@@ -368,6 +410,7 @@ def render_book(n, site):
             <p>We'll check availability in your area and get back to you within one business day.</p>
           </div>
         </form>
+        {"</details></div>" if cal else ""}
       </div>
     </section>"""
 
@@ -423,7 +466,7 @@ def render_page(n, niches, site):
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-niche="{n["slug"]}">
+<body data-niche="{n["slug"]}"{f' data-calendly="{e(calendly_url(n))}"' if calendly_url(n) else ""}>
 {render_header(n, site)}
   <main>
 {render_slider(n)}
@@ -436,6 +479,7 @@ def render_page(n, niches, site):
 {render_book(n, site)}
   </main>
 {render_footer(n, niches, site)}
+{render_sticky(n)}
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
 </body>

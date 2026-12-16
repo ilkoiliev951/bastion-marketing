@@ -387,6 +387,49 @@ html { background:
 .faq__item[open] .faq__toggle { transform: rotate(45deg); background: rgba(var(--accent-rgb), .1); }
 .faq__answer p { margin: 0 0 1.1rem; color: var(--zinc-600); font-size: .95rem; font-weight: 300; line-height: 1.7; }
 
+
+/* Booking emphasis: the main "book a call" buttons get a soft accent halo */
+.btn--book { position: relative; font-weight: 600; }
+.btn--book::after { content: ""; position: absolute; inset: -4px; border-radius: calc(var(--radius-sm) + 4px); border: 1px solid rgba(var(--accent-rgb), .35); pointer-events: none; transition: inset .3s var(--ease), opacity .3s; }
+.btn--book:hover::after { inset: -6px; opacity: .6; }
+.header__cta.btn--book { height: 42px; }
+
+/* Booking bands (dark card between sections) */
+.band { padding: 0 0 clamp(3.5rem, 7vw, 5.5rem); }
+.band__card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem 3rem; padding: clamp(1.8rem, 4vw, 3rem); border-radius: var(--radius-xl); color: var(--white); background: radial-gradient(70% 120% at 0% 0%, rgba(var(--accent-rgb), .45), transparent 70%), radial-gradient(60% 100% at 100% 100%, rgba(var(--accent2-rgb), .28), transparent 70%), var(--zinc-950); box-shadow: 0 30px 70px -35px rgba(var(--accent-rgb), .8); }
+.band__card h2 { color: var(--white); font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: .4em; }
+.band__card .accent { background: linear-gradient(100deg, #fff, var(--accent) 35%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; }
+.band__copy p { color: var(--zinc-300); font-weight: 300; max-width: 560px; }
+.band__points { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; list-style: none; margin: 0; padding: 0; color: var(--zinc-300); font-size: .88rem; }
+.band__points li { display: flex; align-items: center; gap: .4em; }
+.band__points svg { color: var(--accent); width: 15px; height: 15px; }
+.band__btn.btn--primary { height: 56px; padding: 0 1.8rem; font-size: 1rem; background: var(--white); color: var(--zinc-950); box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), .9); }
+.band__btn.btn--primary:hover { background: var(--zinc-100); }
+.band__btn::after { border-color: rgba(255,255,255,.35); border-radius: calc(var(--radius-sm) + 4px); }
+.band__btn svg { color: var(--accent-ink); }
+#problems, #faq { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+
+/* Calendly inline widget + "call me instead" form */
+.book__right { display: grid; gap: 1rem; }
+.book__cal { position: relative; min-height: 700px; border-radius: var(--radius-xl); overflow: hidden; background: var(--white); border: 1px solid rgba(var(--accent-rgb), .25); }
+.book__cal iframe { display: block; width: 100%; height: 700px; border: 0; }
+.book__cal-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--zinc-500); font-size: .9rem; }
+.book__alt summary { cursor: pointer; color: var(--zinc-300); font-size: .92rem; padding: .4rem 0; }
+.book__alt summary:hover { color: var(--white); }
+.book__alt[open] summary { margin-bottom: 1rem; }
+
+/* Sticky booking bar (mobile/tablet only; desktop has the sticky nav button) */
+.stickycta { display: none; }
+@media (max-width: 900px) {
+  .stickycta { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; gap: .35rem; padding: .7rem 16px calc(.7rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--zinc-200); box-shadow: 0 -10px 30px -12px rgba(0,0,0,.18); text-align: center; transform: translateY(110%); transition: transform .4s var(--ease); }
+  .stickycta.is-shown { transform: none; }
+  .stickycta span { font-size: .75rem; color: var(--zinc-500); }
+  .stickycta .btn--book::after { display: none; }
+  body:has(.stickycta) .footer { padding-bottom: 96px; }
+  .band__card { grid-template-columns: 1fr; }
+  .band__btn { width: 100%; }
+}
+
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
