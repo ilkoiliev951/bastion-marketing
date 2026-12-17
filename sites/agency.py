@@ -1,15 +1,39 @@
 """Main-page ("agency") layout for Bastion Marketing.
 
-Used when a page's JSON has "layout": "agency". Section order:
-hero -> (partner slot) -> industries marquee -> stats -> problems -> services
--> who we help -> case studies -> how it works -> reviews -> pricing -> about
--> free audit (Calendly / form) -> FAQ -> final CTA -> footer.
+Used when a page's JSON has "layout": "agency". Renders a complete page with its
+own stylesheet (shared/css/agency.css) and script (shared/js/agency.js); the
+niche pages keep the older template in build.py.
+
+Section order:
+header -> hero -> industries marquee -> stats -> problems -> services -> who we
+help -> case studies -> how it works -> reviews -> pricing -> about -> free audit
+(Calendly) -> FAQ -> final CTA -> footer.
 
 Stats, case studies and reviews are layout only: items marked
 "placeholder": true are never rendered, and a section with nothing real in it
 is left out (and dropped from the menu).
 """
-from build import e, icon, img, srcset, STAR, render_book
+from html import escape
+
+
+def e(text):
+    return escape(str(text), quote=True)
+
+
+def img(src, w):
+    if "images.unsplash.com" in src:
+        return f"{src}?auto=format&fit=crop&w={w}&q=72"
+    return src
+
+
+SHIELD = ('<svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true">'
+          '<path d="M6,6 H29.5 V58 C17,52.5 6,43 6,28 Z" fill="#0e1a2b"/>'
+          '<path d="M34.5,6 H58 V28 C58,43 47,52.5 34.5,58 Z" fill="#c6f432" stroke="#0e1a2b" stroke-width="3"/></svg>')
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+           "%3Crect width='64' height='64' rx='14' fill='%230e1a2b'/%3E"
+           "%3Cg transform='translate(32 32.5) scale(.74) translate(-32 -32)'%3E"
+           "%3Cpath d='M6,6 H29.5 V58 C17,52.5 6,43 6,28 Z' fill='%23fff'/%3E"
+           "%3Cpath d='M34.5,6 H58 V28 C58,43 47,52.5 34.5,58 Z' fill='%23c6f432'/%3E%3C/g%3E%3C/svg%3E")
 
 
 def real(items):
@@ -18,59 +42,109 @@ def real(items):
 
 def hidden_anchors(n):
     """Menu anchors whose sections are empty and therefore not rendered."""
-    out = set()
-    for key in ("results", "reviews"):
-        if not real(n.get(key, {}).get("items")):
-            out.add(key)
-    return out
+    return {k for k in ("results", "reviews") if not real(n.get(k, {}).get("items"))}
 
 
-def head(c, icon_name="sparkles", center=True):
+def calendly_url(n):
+    url = n.get("calendly_url", "").strip()
+    if not url.startswith("https://calendly.com/") or "YOUR-LINK" in url:
+        return ""
+    return url
+
+
+def head(c, dark=False, split=True):
+    side = f'<p class="sec-head__side">{e(c["text"])}</p>' if c.get("text") else ""
     return f"""
-        <div class="section__head reveal"{'' if center else ' style="text-align:left;margin-left:0"'}>
-          <span class="eyebrow">{icon(icon_name)} {e(c["eyebrow"])}</span>
+      <div class="sec-head{'' if split else ' sec-head--stack'} reveal">
+        <div>
+          <span class="eyebrow">{e(c["eyebrow"])}</span>
           <h2>{c["title"]}</h2>
-          {f'<p>{e(c["text"])}</p>' if c.get("text") else ""}
-        </div>"""
+        </div>
+        {side}
+      </div>"""
 
+
+# ------------------------------------------------------------------ header
+
+def header(n):
+    hidden = hidden_anchors(n)
+    svc_links = "".join(f"""
+            <a href="#services"><i>{s["emoji"]}</i><span><b>{e(s["title"])}</b><small>{e(s["menu"])}</small></span></a>"""
+                        for s in n["services"]["items"])
+    links = []
+    for anchor, label in n["nav"]:
+        if anchor in hidden:
+            continue
+        if anchor == "services":
+            links.append(f"""
+        <div class="dd">
+          <a href="#services" class="dd-t">{e(label)} <span class="car" aria-hidden="true">▾</span></a>
+          <div class="dd-menu">
+            <div class="dd-grid">{svc_links}
+            </div>
+            <a href="#pricing" class="dd-all">See plans and pricing →</a>
+          </div>
+        </div>""")
+        else:
+            links.append(f'<a href="#{anchor}">{e(label)}</a>')
+    return f"""
+  <header class="hdr" id="top">
+    <div class="wrap">
+      <a href="#top" class="logo" aria-label="Bastion Marketing home">{SHIELD}<span>bastion</span> <b>marketing</b></a>
+      <nav class="nav" id="nav" aria-label="Main">{"".join(links)}
+        <a href="#book" class="btn btn-lime nav__cta">{e(n["cta"])}</a>
+      </nav>
+      <a href="#book" class="btn btn-lime hdr__cta">{e(n["cta_short"])}</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>"""
+
+
+# ------------------------------------------------------------------ sections
 
 def hero(n):
     h = n["hero"]
-    trust = "".join(f"<li>{icon('check-circle-2')} {e(t)}</li>" for t in h["trust"])
-    chips = "".join(f'<span class="hero__chip">{icon(c["icon"])} {e(c["text"])}</span>' for c in h["chips"])
+    trust = "".join(f"<li>✓ {e(t)}</li>" for t in h["trust"])
+    rows = "".join(f'<li><span>{e(r)}</span><i></i></li>' for r in h["report_rows"])
+    chips = h["chips"]
     return f"""
-    <section class="hero" aria-label="Introduction">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow">{icon("target")} {e(h["eyebrow"])}</span>
-          <h1 class="hero__title">{h["title"]}</h1>
-          <p class="hero__sub">{e(h["text"])}</p>
-          <div class="hero__ctas">
-            <a href="#book" class="btn btn--primary btn--lg btn--book">{e(n["cta"])} {icon("arrow-right")}</a>
-            <a href="{e(h["cta2_href"])}" class="btn btn--ghost btn--lg btn--outline">{e(h["cta2"])}</a>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">{e(h["eyebrow"])}</span>
+          <h1>{h["title"]}</h1>
+          <p class="lead">{e(h["text"])}</p>
+          <div class="ctas">
+            <a href="#book" class="btn btn-lime btn-lg">{e(n["cta"])} →</a>
+            <a href="{e(h["cta2_href"])}" class="btn btn-ghost btn-lg">{e(h["cta2"])}</a>
           </div>
-          <p class="hero__micro">{icon("clock")} {e(h["micro"])}</p>
-          <ul class="hero__trust">{trust}</ul>
+          <p class="hand">{e(h["micro"])}</p>
+          <ul class="trust">{trust}</ul>
         </div>
-        <div class="hero__visual">
-          <img src="{img(h["image"], 1200)}" srcset="{srcset(h["image"])}" sizes="(max-width: 900px) 100vw, 46vw" alt="{e(h["image_alt"])}" fetchpriority="high">
-          <div class="hero__chips">{chips}</div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock">
+            <div class="mock__bar"><span></span><span></span><span></span><em>{e(h["report_title"])}</em></div>
+            <div class="mock__chart">{"".join(f'<i style="height:{v}%"></i>' for v in h["chart"])}</div>
+            <ul class="mock__rows">{rows}</ul>
+            <p class="mock__note">{e(h["report_note"])}</p>
+          </div>
+          <div class="float float--a"><b>{chips[0]["emoji"]}</b><span>{e(chips[0]["text"])}</span></div>
+          <div class="float float--b"><b>{chips[1]["emoji"]}</b><span>{e(chips[1]["text"])}</span></div>
+          <div class="float float--c"><b>{chips[2]["emoji"]}</b><span>{e(chips[2]["text"])}</span></div>
         </div>
       </div>
     </section>
-    <!-- Partner badges: add only real ones (e.g. Google Partner, Meta Business Partner) once Bastion has them.
-    <div class="partners"><div class="container"><span>Certified partners</span> ... </div></div>
+    <!-- Partner badges slot: add only real certifications (e.g. Google Partner, Meta Business Partner) once Bastion has them.
+    <div class="partners"><div class="wrap"><span class="partners__label">Certified partners</span> ... </div></div>
     -->"""
 
 
 def marquee(n):
-    m = n.get("industries_marquee")
-    if not m:
-        return ""
-    row = "".join(f"<span>{e(x)}</span><i aria-hidden=\"true\">✦</i>" for x in m["items"])
+    m = n["industries_marquee"]
+    row = "".join(f"<span>{e(x)}</span><em>✦</em>" for x in m["items"])
     return f"""
-    <div class="marquee" aria-label="{e(m["label"])}">
-      <div class="marquee__track" aria-hidden="true">{row}{row}</div>
+    <div class="mq" role="region" aria-label="{e(m["label"])}">
+      <div class="mq-track" aria-hidden="true">{row}{row}</div>
       <p class="sr-only">{e(m["label"])}: {e(", ".join(m["items"]))}</p>
     </div>"""
 
@@ -81,22 +155,22 @@ def stats(n):
         return ""
     cells = "".join(f'<div class="stat"><b>{e(s["value"])}</b><span>{e(s["label"])}</span></div>' for s in items)
     return f"""
-    <section class="stats-wrap"><div class="container"><div class="stats reveal">{cells}</div></div></section>"""
+    <section class="dark stats"><div class="wrap stats-grid">{cells}</div></section>"""
 
 
 def problems(n):
     p = n["problems"]
     cards = "".join(f"""
-          <article class="card reveal">
-            <span class="problem__icon">{icon(i["icon"])}</span>
-            <h3>{e(i["title"])}</h3>
-            <p>{e(i["text"])}</p>
-          </article>""" for i in p["items"])
+        <div class="card reveal">
+          <div class="emo">{i["emoji"]}</div>
+          <h3>{e(i["title"])}</h3>
+          <p>{e(i["text"])}</p>
+        </div>""" for i in p["items"])
     return f"""
-    <section class="section" id="problems">
-      <div class="container">{head(p, "alert-triangle")}
-        <div class="cards">{cards}</div>
-        <p class="section__after reveal">{e(p["after"])} {icon("arrow-down")}</p>
+    <section id="problems">
+      <div class="wrap">{head(p)}
+        <div class="grid g4">{cards}</div>
+        <p class="after reveal">{e(p["after"])} <span>↓</span></p>
       </div>
     </section>"""
 
@@ -105,19 +179,21 @@ def services(n):
     s = n["services"]
     cards = []
     for i in s["items"]:
-        bullets = "".join(f"<li>{icon('check')} {e(b)}</li>" for b in i["bullets"])
+        bullets = "".join(f"<li>{e(b)}</li>" for b in i["bullets"])
         cards.append(f"""
-          <article class="svc reveal">
-            <span class="problem__icon">{icon(i["icon"])}</span>
-            <h3>{e(i["title"])}</h3>
-            <p>{e(i["text"])}</p>
-            <ul>{bullets}</ul>
-            <span class="svc__tag">{e(i["tag"])}</span>
-          </article>""")
+        <a href="#book" class="card svc reveal">
+          <div class="ico">{i["emoji"]}</div>
+          <h3>{e(i["title"])}</h3>
+          <p>{e(i["text"])}</p>
+          <ul class="ticks">{bullets}</ul>
+          <span class="tag">{e(i["tag"])}</span>
+          <span class="more">{e(i["more"])} →</span>
+        </a>""")
     return f"""
-    <section class="section section--alt" id="services">
-      <div class="container">{head(s, "layers")}
-        <div class="svcs">{"".join(cards)}</div>
+    <section id="services" class="white">
+      <div class="wrap">{head(s)}
+        <div class="grid g4">{"".join(cards)}</div>
+        <p class="center reveal"><a href="#pricing" class="btn btn-ghost">{e(s["all"])} →</a></p>
       </div>
     </section>"""
 
@@ -127,19 +203,24 @@ def who(n):
     points = "".join(f"<li><b>{k + 1}</b><span>{e(p)}</span></li>" for k, p in enumerate(w["points"]))
     trades = "".join(f"<span>{e(t)}</span>" for t in w["trades"])
     return f"""
-    <section class="section" id="who">
-      <div class="container who">
-        <div class="who__copy reveal">
-          <span class="eyebrow">{icon("users")} {e(w["eyebrow"])}</span>
-          <h2>{w["title"]}</h2>
-          <p>{e(w["text"])}</p>
-          <ol class="who__points">{points}</ol>
-          <a href="#book" class="btn btn--primary btn--lg btn--book">{e(w["cta"])} {icon("arrow-right")}</a>
+    <section id="who">
+      <div class="wrap">
+        <div class="sec-head sec-head--stack reveal">
+          <div><span class="eyebrow">{e(w["eyebrow"])}</span><h2>{w["title"]}</h2></div>
         </div>
-        <div class="who__card reveal">
-          <h3>{e(w["trades_title"])}</h3>
-          <div class="who__trades">{trades}</div>
-          <p>{e(w["trades_note"])}</p>
+        <div class="who reveal">
+          <div class="who__main">
+            <div class="tabs" aria-hidden="true"><span class="on">🏠 {e(w["tab"])}</span></div>
+            <h3>{e(w["subtitle"])}</h3>
+            <p>{e(w["text"])}</p>
+            <ol class="nums">{points}</ol>
+            <a href="#book" class="btn btn-lime">{e(w["cta"])} →</a>
+          </div>
+          <div class="who__side">
+            <h3>{e(w["trades_title"])}</h3>
+            <div class="pills">{trades}</div>
+            <p>{e(w["trades_note"])}</p>
+          </div>
         </div>
       </div>
     </section>"""
@@ -151,15 +232,15 @@ def results(n):
     if not items:
         return ""
     cards = "".join(f"""
-          <article class="case reveal">
-            <span class="case__tag">{e(c["tag"])}</span>
-            <h3>{e(c["client"])}</h3>
-            <ul>{"".join(f"<li>{e(m)}</li>" for m in c["metrics"])}</ul>
-          </article>""" for c in items)
+        <div class="card case reveal">
+          <span class="tag">{e(c["tag"])}</span>
+          <h3>{e(c["client"])}</h3>
+          <ul class="ticks">{"".join(f"<li>{e(m)}</li>" for m in c["metrics"])}</ul>
+        </div>""" for c in items)
     return f"""
-    <section class="section section--alt" id="results">
-      <div class="container">{head(r, "bar-chart-3")}
-        <div class="cases">{cards}</div>
+    <section id="results">
+      <div class="wrap">{head(r)}
+        <div class="grid g3">{cards}</div>
       </div>
     </section>"""
 
@@ -167,16 +248,15 @@ def results(n):
 def how(n):
     h = n["how"]
     steps = "".join(f"""
-          <li class="step reveal">
-            <span class="step__num">{k + 1:02d}</span>
-            <h3>{e(s["title"])}</h3>
-            <p>{e(s["text"])}</p>
-            <span class="step__when">{icon("calendar")} {e(s["when"])}</span>
-          </li>""" for k, s in enumerate(h["steps"]))
+        <div class="tl-step reveal">
+          <h3>{e(s["title"])}</h3>
+          <p>{e(s["text"])}</p>
+          <small>{e(s["when"])}</small>
+        </div>""" for s in h["steps"])
     return f"""
-    <section class="section section--alt" id="how">
-      <div class="container">{head(h, "route")}
-        <ol class="steps">{steps}</ol>
+    <section id="how" class="dark">
+      <div class="wrap">{head(h)}
+        <div class="tl">{steps}</div>
       </div>
     </section>"""
 
@@ -187,15 +267,15 @@ def reviews(n):
     if not items:
         return ""
     cards = "".join(f"""
-          <figure class="review reveal">
-            <div class="review__stars" aria-label="5 out of 5 stars">{STAR * 5}</div>
-            <blockquote>“{e(t["quote"])}”</blockquote>
-            <figcaption class="review__who"><span><strong>{e(t["name"])}</strong><small>{e(t["role"])}</small></span></figcaption>
-          </figure>""" for t in items)
+        <figure class="card rev reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“{e(t["quote"])}”</blockquote>
+          <figcaption><b>{e(t["name"])}</b> · {e(t["role"])}</figcaption>
+        </figure>""" for t in items)
     return f"""
-    <section class="section" id="reviews">
-      <div class="container">{head(r, "star")}
-        <div class="reviews">{cards}</div>
+    <section id="reviews" class="white">
+      <div class="wrap">{head(r)}
+        <div class="grid g3">{cards}</div>
       </div>
     </section>"""
 
@@ -204,27 +284,33 @@ def pricing(n):
     p = n["pricing"]
     plans = []
     for pl in p["plans"]:
-        feats = "".join(f"<li>{icon('check')} {e(f)}</li>" for f in pl["features"])
+        feats = "".join(f"<li>{e(f)}</li>" for f in pl["features"])
         featured = pl.get("featured")
+        price_from = f'<small class="from">{e(pl["from"])}</small>' if pl.get("from") else ""
+        period = f'<small>/{e(pl["period"])}</small>' if pl.get("period") else ""
         plans.append(f"""
-          <div class="plan{' plan--featured' if featured else ''} reveal">
-            {f'<span class="plan__badge">{e(pl["badge"])}</span>' if pl.get("badge") else ''}
-            <span class="plan__kind">{e(pl["kind"])}</span>
-            <h3>{e(pl["name"])}</h3>
-            <p class="plan__desc">{e(pl["desc"])}</p>
-            <p class="plan__price">{f'<small>{e(pl["from"])}</small> ' if pl.get("from") else ''}<span>{e(pl["price"])}</span>{('/' + e(pl["period"])) if pl.get("period") else ''}</p>
-            <p class="plan__budget">{e(pl["budget"])}</p>
-            <ul>{feats}</ul>
-            <a href="#book" class="btn {'btn--primary' if featured else 'btn--ghost'} btn--block">{e(pl["cta"])}</a>
-          </div>""")
-    billing = "".join(f"<li><b>{k + 1}</b><div><strong>{e(b['title'])}</strong><span>{e(b['text'])}</span></div></li>" for k, b in enumerate(p["billing"]))
+        <div class="plan{' plan--hot' if featured else ''} reveal">
+          {f'<span class="plan__badge">{e(pl["badge"])}</span>' if pl.get("badge") else ''}
+          <div class="plan__top"><span class="plan__ico">{pl["code"]}</span><span class="plan__kind">{e(pl["kind"])}</span></div>
+          <h3>{e(pl["name"])}</h3>
+          <p class="plan__desc">{e(pl["desc"])}</p>
+          <div class="plan__price">{price_from}<b>{e(pl["price"])}</b>{period}</div>
+          <p class="plan__budget">{e(pl["budget"])}</p>
+          <ul class="ticks">{feats}</ul>
+          <a href="#book" class="btn {'btn-lime' if featured else 'btn-ghost'} btn-block">{e(pl["cta"])}</a>
+        </div>""")
+    facts = "".join(f"<li>✓ {e(f)}</li>" for f in p["facts"])
+    billing = "".join(f'<div class="bill reveal"><b>{k + 1}</b><h3>{e(b["title"])}</h3><p>{e(b["text"])}</p></div>' for k, b in enumerate(p["billing"]))
     return f"""
-    <section class="section" id="pricing">
-      <div class="container">{head(p, "tag")}
-        <ul class="pricing__facts reveal">{"".join(f"<li>{icon('check-circle-2')} {e(f)}</li>" for f in p["facts"])}</ul>
-        <div class="plans plans--six">{"".join(plans)}</div>
-        <p class="plans__note">{e(p["note"])}</p>
-        <ol class="billing reveal">{billing}</ol>
+    <section id="pricing" class="white">
+      <div class="wrap">{head(p)}
+        <ul class="facts reveal">{facts}</ul>
+        <div class="grid g3 plans">{"".join(plans)}</div>
+        <p class="fine reveal">{e(p["note"])}</p>
+        <div class="billing">
+          <div class="billing__head reveal"><span class="eyebrow">{e(p["billing_eyebrow"])}</span><h3>{e(p["billing_title"])}</h3></div>
+          <div class="grid g3">{billing}</div>
+        </div>
       </div>
     </section>"""
 
@@ -232,16 +318,68 @@ def pricing(n):
 def about(n):
     a = n["about"]
     paras = "".join(f"<p>{e(x)}</p>" for x in a["paragraphs"])
-    values = "".join(f'<li><strong>{icon(v["icon"])} {e(v["title"])}</strong><span>{e(v["text"])}</span></li>' for v in a["values"])
+    values = "".join(f'<div class="val"><b>{v["emoji"]} {e(v["title"])}</b><span>{e(v["text"])}</span></div>' for v in a["values"])
     return f"""
-    <section class="section section--alt" id="about">
-      <div class="container about">
-        <div class="about__copy reveal">
-          <span class="eyebrow">{icon("building-2")} {e(a["eyebrow"])}</span>
+    <section id="about">
+      <div class="wrap about">
+        <div class="about__card reveal" aria-hidden="true">
+          <div class="about__badge">{SHIELD}</div>
+          <p class="about__name">bastion <b>marketing</b></p>
+          <ul>{"".join(f"<li>{e(t)}</li>" for t in a["card_lines"])}</ul>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">{e(a["eyebrow"])}</span>
           <h2>{a["title"]}</h2>
           {paras}
+          <div class="vals">{values}</div>
         </div>
-        <ul class="about__values reveal">{values}</ul>
+      </div>
+    </section>"""
+
+
+def book(n, site):
+    b = n["book"]
+    cal = calendly_url(n)
+    points = "".join(f"<li><span>✓</span>{e(p)}</li>" for p in b["points"])
+    options = "".join(f"<option>{e(o)}</option>" for o in b["type_options"])
+    form = f"""
+          <form class="form" id="lead-form" data-endpoint="{e(site.get("form_endpoint", ""))}" novalidate>
+            <input type="hidden" name="niche" value="{e(n["slug"])}">
+            <div class="row2">
+              <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+              <label>{e(b["business_label"])}<input type="text" name="business" autocomplete="organization" required></label>
+            </div>
+            <div class="row2">
+              <label>Email<input type="email" name="email" autocomplete="email" required></label>
+              <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+            </div>
+            <div class="row2">
+              <label>{e(b["type_label"])}<select name="type" required><option value="">Choose one</option>{options}</select></label>
+              <label>City / service area<input type="text" name="city" required></label>
+            </div>
+            <button type="submit" class="btn btn-ink btn-block">{e(b["button"])} →</button>
+            <p class="form__fine">We'll only use your details to contact you about your audit.</p>
+            <div class="form__ok" id="form-success" hidden><b>🎉</b><h3>Thanks, we got it!</h3><p>We'll be in touch about your free audit.</p></div>
+          </form>"""
+    right = (f"""
+        <div class="audit-box reveal">
+          <p class="audit-box__top">{e(b["box_label"])}</p>
+          <div class="cal" id="calendly-inline" data-url="{e(cal)}"><p class="cal__loading">Loading available times…</p></div>
+          <details class="alt"><summary>{e(b["alt_label"])}</summary>{form}</details>
+        </div>""" if cal else f"""
+        <div class="audit-box reveal">
+          <p class="audit-box__top">{e(b["box_label_form"])}</p>{form}
+        </div>""")
+    return f"""
+    <section id="book" class="dark">
+      <div class="wrap audit">
+        <div class="reveal">
+          <span class="eyebrow">{e(b["eyebrow"])}</span>
+          <h2>{b["title"]}</h2>
+          <p class="lead">{e(b["text"])}</p>
+          <ul class="checks">{points}</ul>
+          <p class="hand hand--lime">{e(b["hand"])}</p>
+        </div>{right}
       </div>
     </section>"""
 
@@ -249,44 +387,47 @@ def about(n):
 def faq(n):
     f = n["faq"]
     qs = "".join(f"""
-            <details class="faq__item">
-              <summary>{e(q["q"])}<span class="faq__toggle" aria-hidden="true">{icon("plus")}</span></summary>
-              <div class="faq__answer"><p>{e(q["a"])}</p></div>
-            </details>""" for q in f["items"])
+        <details class="fq reveal">
+          <summary>{e(q["q"])}<span aria-hidden="true">+</span></summary>
+          <p>{e(q["a"])}</p>
+        </details>""" for q in f["items"])
     return f"""
-    <section class="section" id="faq">
-      <div class="container">{head(f, "message-circle-question")}
-        <div class="faq faq--single"><div class="faq__group reveal">{qs}</div></div>
+    <section id="faq">
+      <div class="wrap faq">
+        <div class="faq__head reveal">
+          <span class="eyebrow">{e(f["eyebrow"])}</span>
+          <h2>{f["title"]}</h2>
+          <p>{e(f["text"])}</p>
+        </div>
+        <div>{qs}</div>
       </div>
     </section>"""
 
 
 def final(n, site):
     f = n["final"]
-    phone = "" if site["phone"].startswith("(000)") else f'<a href="tel:{e(site["phone_link"])}">{icon("phone")} {e(site["phone"])}</a>'
+    phone = "" if site["phone"].startswith("(000)") else f'<a href="tel:{e(site["phone_link"])}">☎ {e(site["phone"])}</a>'
+    steps = "".join(f"<li><b>{k + 1}</b>{e(s)}</li>" for k, s in enumerate(f["steps"]))
     return f"""
-    <section class="band" aria-label="Book a call">
-      <div class="container">
-        <div class="band__card reveal">
-          <div class="band__copy">
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <div>
             <h2>{f["title"]}</h2>
             <p>{e(f["text"])}</p>
-            <ul class="band__points band__contact"><li><a href="mailto:{e(site["email"])}">{icon("mail")} {e(site["email"])}</a></li>{f'<li>{phone}</li>' if phone else ''}</ul>
+            <a href="#book" class="btn btn-ink btn-lg">{e(f["button"])} →</a>
+            <p class="cta-box__contact"><a href="mailto:{e(site["email"])}">✉ {e(site["email"])}</a>{phone}</p>
           </div>
-          <a href="#book" class="btn btn--primary btn--lg btn--book band__btn">{icon("calendar-check")} {e(f["button"])}</a>
+          <div class="cta-box__card">
+            <h3>{e(f["card_title"])}</h3>
+            <ol>{steps}</ol>
+          </div>
         </div>
       </div>
     </section>"""
 
 
-def render_main(n, site):
-    return "\n".join([
-        hero(n), marquee(n), stats(n), problems(n), services(n), who(n), results(n),
-        how(n), reviews(n), pricing(n), about(n), render_book(n, site), faq(n), final(n, site),
-    ])
-
-
-def render_footer(n, site):
+def footer(n, site):
     f = n["footer"]
     cols = "".join(f"""
       <div>
@@ -295,11 +436,12 @@ def render_footer(n, site):
       </div>""" for c in f["columns"])
     phone = "" if site["phone"].startswith("(000)") else f'<a href="tel:{e(site["phone_link"])}">{e(site["phone"])}</a>'
     return f"""
-  <footer class="footer">
-    <div class="container footer__grid footer__grid--4">
+  <footer class="ft">
+    <div class="wrap ft-grid">
       <div>
-        <a href="#top" class="logo" aria-label="{e(site["brand"])} home"><img src="assets/img/logo.svg" alt="Bastion Marketing" width="214" height="26"></a>
-        <p class="footer__about">{e(f["about"])}</p>
+        <a href="#top" class="logo logo--light" aria-label="Bastion Marketing home">{SHIELD}<span>bastion</span> <b>marketing</b></a>
+        <p class="ft-about">{e(f["about"])}</p>
+        <!-- Partner badges slot: add real certifications here once Bastion has them. -->
       </div>{cols}
       <div>
         <h4>Contact</h4>
@@ -308,9 +450,55 @@ def render_footer(n, site):
         <a href="#book">{e(n["cta"])}</a>
       </div>
     </div>
-    <!-- Partner badges slot: add real certifications here once Bastion has them. -->
-    <div class="container footer__bottom">
-      <p>© <span id="year"></span> {e(site["brand"])}. All rights reserved.</p>
-      <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+    <div class="wrap ft-bottom">
+      <p>© <span id="year"></span> {e(site["brand"])}. All rights reserved.<br><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+      <p>{e(f["tagline"])}</p>
     </div>
-  </footer>"""
+  </footer>
+  <a href="#top" class="totop" aria-label="Back to top">↑</a>
+  <div class="stickycta" id="stickycta" aria-hidden="true">
+    <a href="#book" class="btn btn-lime btn-block" tabindex="-1">{e(n["cta"])} →</a>
+    <span>{e(n["sticky_cta"]["note"])}</span>
+  </div>"""
+
+
+# ------------------------------------------------------------------ page
+
+def render_page(n, site, canonical):
+    cal = calendly_url(n)
+    og = img(n["og_image"], 1200)
+    body = "\n".join([
+        hero(n), marquee(n), stats(n), problems(n), services(n), who(n), results(n),
+        how(n), reviews(n), pricing(n), about(n), book(n, site), faq(n), final(n, site),
+    ])
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(n["title"])}</title>
+  <meta name="description" content="{e(n["description"])}">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:title" content="{e(n["title"])}">
+  <meta property="og:description" content="{e(n["description"])}">
+  <meta property="og:image" content="{og}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bastion Marketing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="{FAVICON}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/agency.css">
+</head>
+<body{f' data-calendly="{e(cal)}"' if cal else ""}>
+{header(n)}
+  <main>
+{body}
+  </main>
+{footer(n, site)}
+  <script src="assets/js/agency.js"></script>
+</body>
+</html>
+"""

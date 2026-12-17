@@ -475,6 +475,9 @@ def render_footer(n, niches, site):
 
 def render_page(n, niches, site):
     canonical = canonical_url(n["slug"], site)
+    if n.get("layout") == "agency":
+        import agency
+        return agency.render_page(n, site, canonical)
     og = img(n["hero"]["image"] if n.get("hero") else n["slides"][0]["image"], 1200)
     return f"""<!DOCTYPE html>
 <html lang="en" data-niche="{n["slug"]}">
@@ -496,28 +499,18 @@ def render_page(n, niches, site):
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-niche="{n["slug"]}"{' data-layout="agency"' if n.get("layout") == "agency" else ""}{f' data-calendly="{e(calendly_url(n))}"' if calendly_url(n) else ""}>
+<body data-niche="{n["slug"]}"{f' data-calendly="{e(calendly_url(n))}"' if calendly_url(n) else ""}>
 {render_header(n, site)}
   <main>
-{render_agency(n, site) if n.get("layout") == "agency" else render_niche_main(n, niches, site)}
+{render_niche_main(n, niches, site)}
   </main>
-{render_agency_footer(n, site) if n.get("layout") == "agency" else render_footer(n, niches, site)}
+{render_footer(n, niches, site)}
 {render_sticky(n)}
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="assets/js/site.js"></script>
 </body>
 </html>
 """
-
-
-def render_agency(n, site):
-    import agency
-    return agency.render_main(n, site)
-
-
-def render_agency_footer(n, site):
-    import agency
-    return agency.render_footer(n, site)
 
 
 def render_niche_main(n, niches, site):

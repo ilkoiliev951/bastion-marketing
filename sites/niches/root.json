@@ -40,7 +40,7 @@
   ],
   "hero": {
     "eyebrow": "Google Ads and Meta Ads for HVAC and home service companies",
-    "title": "Turn ad spend into <span class=\"accent\">booked jobs</span>, not just clicks.",
+    "title": "Turn ad spend into <span class=\"mark\">booked jobs</span>, not just clicks.",
     "text": "Bastion Marketing runs Google and Facebook/Instagram ad campaigns for local service businesses, with HVAC and home services at the core. We tie every call and form back to the ad that produced it, and send you reports you can read in two minutes.",
     "cta2": "See how it works",
     "cta2_href": "#how",
@@ -51,22 +51,38 @@
       "You own your ad accounts",
       "Month-to-month"
     ],
-    "image": "https://images.unsplash.com/photo-1628133287836-40bd5453bed1",
-    "image_alt": "White house with a green lawn and trees",
     "chips": [
       {
-        "icon": "search",
+        "emoji": "🔎",
         "text": "Google Search & Local Services Ads"
       },
       {
-        "icon": "megaphone",
+        "emoji": "📣",
         "text": "Facebook & Instagram ads"
       },
       {
-        "icon": "phone-call",
+        "emoji": "📞",
         "text": "Every call tracked to its ad"
       }
-    ]
+    ],
+    "report_title": "Your monthly report",
+    "chart": [
+      34,
+      48,
+      42,
+      60,
+      55,
+      72,
+      68,
+      86
+    ],
+    "report_rows": [
+      "Calls from ads",
+      "Form leads",
+      "Booked jobs",
+      "Cost per lead"
+    ],
+    "report_note": "Example layout. Your report shows your own numbers."
   },
   "industries_marquee": {
     "label": "Trades we work with",
@@ -116,39 +132,38 @@
   },
   "problems": {
     "eyebrow": "Sound familiar?",
-    "title": "Your ads <span class=\"accent\">should</span> be working. Here's why they aren't.",
+    "title": "Your ads <span class=\"mark\">should</span> be working. Here's why they aren't.",
     "text": "In most accounts we look at, the platform isn't the problem. A handful of fixable mistakes are.",
     "items": [
       {
-        "icon": "flame",
         "title": "Budget leaking to the wrong people",
-        "text": "Loose keywords, no exclusions and audiences that are too wide spend your money on people who were never going to book."
+        "text": "Loose keywords, no exclusions and audiences that are too wide spend your money on people who were never going to book.",
+        "emoji": "💸"
       },
       {
-        "icon": "eye-off",
         "title": "No idea which ads bring jobs",
-        "text": "Without call and form tracking, nobody knows what's working, and neither does Google's or Meta's algorithm."
+        "text": "Without call and form tracking, nobody knows what's working, and neither does Google's or Meta's algorithm.",
+        "emoji": "🔍"
       },
       {
-        "icon": "file-text",
         "title": "Reports that measure the wrong things",
-        "text": "Impressions and clicks look busy. What matters is what each lead and each booked job cost you."
+        "text": "Impressions and clicks look busy. What matters is what each lead and each booked job cost you.",
+        "emoji": "📊"
       },
       {
-        "icon": "trending-down",
         "title": "Spending more, getting less",
-        "text": "Raising the budget on a messy account usually raises the cost per lead too. Growth needs structure, testing and fresh ads."
+        "text": "Raising the budget on a messy account usually raises the cost per lead too. Growth needs structure, testing and fresh ads.",
+        "emoji": "📉"
       }
     ],
     "after": "Each of these can be fixed. Here's what we do about them."
   },
   "services": {
     "eyebrow": "What we do",
-    "title": "Everything your ads need to <span class=\"accent\">pay for themselves</span>",
+    "title": "Everything your ads need to <span class=\"mark\">pay for themselves</span>",
     "text": "One team that plans, builds, tracks and reports on your campaigns, working inside accounts you own.",
     "items": [
       {
-        "icon": "search",
         "title": "Google Ads management",
         "text": "Show up when homeowners search for the service you offer, in the areas you cover.",
         "bullets": [
@@ -156,10 +171,12 @@
           "Call-focused campaigns",
           "Call and form tracking with GA4 and Tag Manager"
         ],
-        "tag": "Calls from people searching now"
+        "tag": "Calls from people searching now",
+        "emoji": "🔎",
+        "menu": "Search and Local Services Ads",
+        "more": "Talk to us about Google Ads"
       },
       {
-        "icon": "megaphone",
         "title": "Meta Ads (Facebook & Instagram)",
         "text": "Put your offer in front of homeowners in your area before they ever search.",
         "bullets": [
@@ -167,10 +184,12 @@
           "Ad and offer testing every month",
           "Pixel, Conversions API and retargeting"
         ],
-        "tag": "Demand for replacements, tune-ups and offers"
+        "tag": "Demand for replacements, tune-ups and offers",
+        "emoji": "📣",
+        "menu": "Facebook and Instagram lead campaigns",
+        "more": "Talk to us about Meta Ads"
       },
       {
-        "icon": "layout-template",
         "title": "Landing pages",
         "text": "A page built for one service and one offer, so more of your paid clicks turn into calls.",
         "bullets": [
@@ -178,10 +197,12 @@
           "Loads fast on phones",
           "Headline and offer testing"
         ],
-        "tag": "More jobs from the same budget"
+        "tag": "More jobs from the same budget",
+        "emoji": "⚡",
+        "menu": "Pages built to turn clicks into calls",
+        "more": "Get a landing page quote"
       },
       {
-        "icon": "map-pin",
         "title": "Local SEO & Google Business Profile",
         "text": "Get found in the map results when people nearby search for your trade.",
         "bullets": [
@@ -189,13 +210,17 @@
           "A steady system for asking for reviews",
           "Service and area pages"
         ],
-        "tag": "Calls without paying per click"
+        "tag": "Calls without paying per click",
+        "emoji": "📍",
+        "menu": "Show up in the map results",
+        "more": "Ask about local SEO"
       }
-    ]
+    ],
+    "all": "See plans and pricing"
   },
   "who": {
     "eyebrow": "Who we help",
-    "title": "Built for <span class=\"accent\">HVAC and home service</span> companies",
+    "title": "Built for <span class=\"mark\">HVAC and home service</span> companies",
     "text": "Heating and cooling contractors come first, followed by plumbers, roofers, electricians and other trades that depend on the phone ringing. We get you in front of people nearby who need you now, and make sure every call gets counted.",
     "points": [
       "Every call, form and booking traced back to the ad that produced it",
@@ -214,11 +239,13 @@
       "Water damage",
       "Remodeling"
     ],
-    "trades_note": "We also take on other local service businesses where the numbers make sense. Ask us on the call."
+    "trades_note": "We also take on other local service businesses where the numbers make sense. Ask us on the call.",
+    "tab": "Local service businesses",
+    "subtitle": "More calls, leads and booked jobs"
   },
   "results": {
     "eyebrow": "Case studies",
-    "title": "Real accounts. <span class=\"accent\">Real numbers.</span>",
+    "title": "Real accounts. <span class=\"mark\">Real numbers.</span>",
     "text": "Results from accounts we run, shared with our clients' permission.",
     "_note": "PLACEHOLDERS: hidden until an item has real client results and \"placeholder\": false.",
     "items": [
@@ -236,7 +263,7 @@
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "From free audit to <span class=\"accent\">profitable ads</span> in four steps",
+    "title": "From free audit to <span class=\"mark\">profitable ads</span> in four steps",
     "text": "Clear steps, built around your numbers.",
     "steps": [
       {
@@ -263,7 +290,7 @@
   },
   "reviews": {
     "eyebrow": "Reviews",
-    "title": "What clients <span class=\"accent\">say</span>",
+    "title": "What clients <span class=\"mark\">say</span>",
     "text": "",
     "_note": "PLACEHOLDERS: hidden until an item has a real client quote and \"placeholder\": false.",
     "items": [
@@ -277,7 +304,7 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Flat monthly fees. <span class=\"accent\">Your ad budget stays yours.</span>",
+    "title": "Flat monthly fees. <span class=\"mark\">Your ad budget stays yours.</span>",
     "text": "You pay Google and Meta directly from your own card. You pay us one flat fee to run everything. Prices below are our fees only.",
     "facts": [
       "$0 markup on ad spend",
@@ -299,7 +326,8 @@
           "Search terms and negative keywords reviewed weekly",
           "Monthly report plus a review call"
         ],
-        "cta": "Get your free ads audit"
+        "cta": "Get your free ads audit",
+        "code": "G"
       },
       {
         "kind": "Monthly plan",
@@ -316,7 +344,8 @@
           "Cost per lead compared across platforms",
           "Monthly report plus a review call"
         ],
-        "cta": "Get your free ads audit"
+        "cta": "Get your free ads audit",
+        "code": "G+M"
       },
       {
         "kind": "Monthly plan",
@@ -331,7 +360,8 @@
           "Retargeting with pixel and Conversions API",
           "Monthly report plus a review call"
         ],
-        "cta": "Get your free ads audit"
+        "cta": "Get your free ads audit",
+        "code": "M"
       },
       {
         "kind": "Monthly plan",
@@ -346,7 +376,8 @@
           "Pages for each service and area",
           "Monthly report plus a review call"
         ],
-        "cta": "Get your free ads audit"
+        "cta": "Get your free ads audit",
+        "code": "SEO"
       },
       {
         "kind": "One-time build",
@@ -362,7 +393,8 @@
           "Loads fast on phones",
           "Calls and forms tracked"
         ],
-        "cta": "Get a quote"
+        "cta": "Get a quote",
+        "code": "LP"
       },
       {
         "kind": "One-time build",
@@ -377,7 +409,8 @@
           "SEO groundwork in place",
           "Analytics and call tracking"
         ],
-        "cta": "Get a quote"
+        "cta": "Get a quote",
+        "code": "WEB"
       }
     ],
     "note": "Monthly prices are Bastion Marketing management fees in USD. Ad spend is never included and never marked up. One-time build prices are confirmed after a short call.",
@@ -394,36 +427,44 @@
         "title": "You see what it brought in",
         "text": "A monthly report on calls, forms and cost per lead, plus a call to walk through it."
       }
-    ]
+    ],
+    "billing_eyebrow": "How billing works",
+    "billing_title": "Two bills, nothing hidden."
   },
   "about": {
     "eyebrow": "About Bastion Marketing",
-    "title": "The team <span class=\"accent\">inside your ad account</span>",
+    "title": "The team <span class=\"mark\">inside your ad account</span>",
     "paragraphs": [
       "Bastion Marketing is a paid ads agency for local service businesses, with HVAC and home services as our main focus. We work with companies in the US, the UK and Australia.",
       "We look at ads the way an owner does: what did it cost, and what did it bring back? Your campaigns run in accounts you own, and you always know who is working on them and what they changed."
     ],
     "values": [
       {
-        "icon": "badge-dollar-sign",
         "title": "Jobs over vanity metrics",
-        "text": "Cost per lead and cost per booked job are the numbers we report on."
+        "text": "Cost per lead and cost per booked job are the numbers we report on.",
+        "emoji": "💰"
       },
       {
-        "icon": "eye",
         "title": "Full transparency",
-        "text": "Your accounts, your data, every number visible to you."
+        "text": "Your accounts, your data, every number visible to you.",
+        "emoji": "👀"
       },
       {
-        "icon": "wrench",
         "title": "Focused on the trades",
-        "text": "HVAC and home services are what we know best."
+        "text": "HVAC and home services are what we know best.",
+        "emoji": "🔧"
       },
       {
-        "icon": "message-square-text",
         "title": "Reports in plain English",
-        "text": "A short monthly report and a real conversation about it."
+        "text": "A short monthly report and a real conversation about it.",
+        "emoji": "💬"
       }
+    ],
+    "card_lines": [
+      "Google Ads and Meta Ads",
+      "Landing pages and local SEO",
+      "HVAC and home services first",
+      "US, UK and Australia"
     ]
   },
   "book": {
@@ -446,11 +487,14 @@
       "Other local business"
     ],
     "button": "Request my free audit",
-    "alt_label": "Prefer we call you? Leave your details"
+    "alt_label": "Prefer we call you? Leave your details",
+    "box_label": "Pick a time for your free call",
+    "box_label_form": "Tell us about your business",
+    "hand": "Pick a time on the right. It takes about a minute."
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "Questions, <span class=\"accent\">answered</span>",
+    "title": "Questions, <span class=\"mark\">answered</span>",
     "text": "The things owners ask us most before they book.",
     "items": [
       {
@@ -488,9 +532,15 @@
     ]
   },
   "final": {
-    "title": "Ready for more calls and <span class=\"accent\">booked jobs</span>?",
+    "title": "Ready for more calls and <span class=\"mark\">booked jobs</span>?",
     "text": "Book your free ads audit, or email us a question.",
-    "button": "Book a free growth call"
+    "button": "Book a free growth call",
+    "card_title": "What happens next",
+    "steps": [
+      "You pick a time that suits you",
+      "We look at your ads, tracking and pages before the call",
+      "On the call, you get the first things we'd fix, whether you hire us or not"
+    ]
   },
   "sticky_cta": {
     "note": "Free · no obligation"
@@ -544,7 +594,10 @@
           ]
         ]
       }
-    ]
+    ],
+    "tagline": "Built for local service businesses"
   },
-  "footer_about": "Google Ads, Meta Ads and local SEO for local service businesses."
+  "footer_about": "Google Ads, Meta Ads and local SEO for local service businesses.",
+  "cta_short": "Get free audit",
+  "og_image": "https://images.unsplash.com/photo-1628133287836-40bd5453bed1"
 }
