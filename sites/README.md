@@ -4,12 +4,12 @@ One landing page per industry, each at its own path (`/dental/`, `/roofing/`, ..
 
 | Page | Live address (after deploy) | Local preview |
 |---|---|---|
-| Main page | bastionmarketing.com/ | http://localhost:5178/ |
-| Dental | bastionmarketing.com/dental/ | http://localhost:5178/dental/ |
-| Roofing | bastionmarketing.com/roofing/ | http://localhost:5178/roofing/ |
-| Pest control | bastionmarketing.com/pest-control/ | http://localhost:5178/pest-control/ |
-| Solar | bastionmarketing.com/solar/ | http://localhost:5178/solar/ |
-| Med spa | bastionmarketing.com/medspa/ | http://localhost:5178/medspa/ |
+| Main page | www.bastionmarketing.co/ | http://localhost:5178/ |
+| Dental | www.bastionmarketing.co/dental/ | http://localhost:5178/dental/ |
+| Roofing | www.bastionmarketing.co/roofing/ | http://localhost:5178/roofing/ |
+| Pest control | www.bastionmarketing.co/pest-control/ | http://localhost:5178/pest-control/ |
+| Solar | www.bastionmarketing.co/solar/ | http://localhost:5178/solar/ |
+| Med spa | www.bastionmarketing.co/medspa/ | http://localhost:5178/medspa/ |
 
 Every page has the same sections: **slider (3 niche photos) → VSL → testimonials → pricing → booking form**.
 The main page (`niches/root.json`, `"layout": "agency"`) is rendered by `agency.py`: hero → industries marquee → stats → problems → services → who we help → case studies → how it works → reviews → pricing → about → free audit (Calendly) → FAQ → final CTA. Stats, case studies and reviews items marked `"placeholder": true` are never shown; a section with no real items is hidden and dropped from the menu.
