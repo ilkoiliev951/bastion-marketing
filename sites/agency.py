@@ -92,9 +92,9 @@ def header(n):
     <div class="wrap">
       <a href="#top" class="logo" aria-label="Bastion Marketing home">{SHIELD}<span>bastion</span> <b>marketing</b></a>
       <nav class="nav" id="nav" aria-label="Main">{"".join(links)}
-        <a href="#book" class="btn btn-lime nav__cta">{e(n["cta"])}</a>
+        <a href="#book" class="btn btn-lime btn-book nav__cta"><span class="btn-book__ico" aria-hidden="true">📅</span>{e(n["cta"])}</a>
       </nav>
-      <a href="#book" class="btn btn-lime hdr__cta">{e(n["cta_short"])}</a>
+      <a href="#book" class="btn btn-lime btn-book hdr__cta"><span class="btn-book__ico" aria-hidden="true">📅</span>{e(n["cta_short"])}</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </header>"""
@@ -115,7 +115,7 @@ def hero(n):
           <h1>{h["title"]}</h1>
           <p class="lead">{e(h["text"])}</p>
           <div class="ctas">
-            <a href="#book" class="btn btn-lime btn-lg">{e(n["cta"])} →</a>
+            <a href="#book" class="btn btn-lime btn-lg btn-book"><span class="btn-book__ico" aria-hidden="true">📅</span>{e(n["cta"])} →</a>
             <a href="{e(h["cta2_href"])}" class="btn btn-ghost btn-lg">{e(h["cta2"])}</a>
           </div>
           <p class="hand">{e(h["micro"])}</p>
@@ -358,8 +358,8 @@ def book(n, site):
               <label>City / service area<input type="text" name="city" required></label>
             </div>
             <button type="submit" class="btn btn-ink btn-block">{e(b["button"])} →</button>
-            <p class="form__fine">We'll only use your details to contact you about your audit.</p>
-            <div class="form__ok" id="form-success" hidden><b>🎉</b><h3>Thanks, we got it!</h3><p>We'll be in touch about your free audit.</p></div>
+            <p class="form__fine">We'll only use your details to contact you about your call.</p>
+            <div class="form__ok" id="form-success" hidden><b>🎉</b><h3>Thanks, we got it!</h3><p>We'll be in touch to book your call.</p></div>
           </form>"""
     right = (f"""
         <div class="audit-box reveal">
@@ -457,7 +457,7 @@ def footer(n, site):
   </footer>
   <a href="#top" class="totop" aria-label="Back to top">↑</a>
   <div class="stickycta" id="stickycta" aria-hidden="true">
-    <a href="#book" class="btn btn-lime btn-block" tabindex="-1">{e(n["cta"])} →</a>
+    <a href="#book" class="btn btn-lime btn-block btn-book" tabindex="-1"><span class="btn-book__ico" aria-hidden="true">📅</span>{e(n["cta"])} →</a>
     <span>{e(n["sticky_cta"]["note"])}</span>
   </div>"""
 

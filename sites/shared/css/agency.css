@@ -67,6 +67,14 @@ section { padding: 96px 0; scroll-margin-top: 74px; }
 .dark .btn-ghost { color: var(--white); border-color: var(--white); }
 :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
+/* Highlighted "Book a 15-min call" buttons: calendar icon + soft lime pulse ring */
+.btn-book { position: relative; isolation: isolate; }
+.btn-book::after { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: 12px; box-shadow: 0 0 0 0 rgba(198,244,50,.9); animation: bookPulse 2.4s ease-out infinite; pointer-events: none; }
+@keyframes bookPulse { 0% { box-shadow: 0 0 0 0 rgba(198,244,50,.9); } 70%, 100% { box-shadow: 0 0 0 14px rgba(198,244,50,0); } }
+.btn-book__ico { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: -4px; border-radius: 7px; background: var(--ink); font-size: 14px; line-height: 1; }
+.hdr__cta.btn-book { padding: 9px 16px 9px 12px; font-size: 15px; }
+.hdr__cta .btn-book__ico { width: 24px; height: 24px; font-size: 13px; }
+
 /* Header */
 .hdr { position: sticky; top: 0; z-index: 50; background: rgba(247,245,240,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .hdr .wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 24px; }
