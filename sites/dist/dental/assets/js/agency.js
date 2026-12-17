@@ -103,8 +103,19 @@
       sticky.setAttribute("aria-hidden", String(!show));
       $("a", sticky).tabIndex = show ? 0 : -1;
     }
-    if (totop) totop.classList.toggle("is-shown", pastHero);
+    if (totop) {
+      totop.classList.toggle("is-shown", pastHero);
+      // Keep the button clear of the booking bar when it is up (mobile).
+      const barUp = sticky && show && getComputedStyle(sticky).display !== "none";
+      totop.style.setProperty("--totop-lift", barUp ? sticky.offsetHeight + 16 + "px" : "0px");
+    }
   };
+  if (totop) totop.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+  });
   if ("IntersectionObserver" in window) {
     const watch = new IntersectionObserver((entries) => {
       entries.forEach((en) => seen.set(en.target, en.isIntersecting));
