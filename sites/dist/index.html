@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-niche="root">
+<body data-niche="root" data-calendly="https://calendly.com/bastionmarketing-sales">
 
   <header class="header" id="top">
     <div class="container header__inner">
@@ -386,8 +386,8 @@
           <p>15 minutes on the phone. We look at your current ads and your service area, check your area is still open, and afterwards send you a Meta ads plan for your next season.</p>
           <ul class="book__list"><li><i data-lucide="check-circle-2"></i> Pick a time that suits you</li><li><i data-lucide="check-circle-2"></i> No obligation, no hard sell</li><li><i data-lucide="check-circle-2"></i> We&#x27;ll tell you honestly if ads aren&#x27;t a fit yet</li></ul>
         </div>
-        
-        <form class="form reveal" id="lead-form" data-endpoint="" novalidate>
+        <div class="book__right reveal"><div class="book__cal" id="calendly-inline" data-url="https://calendly.com/bastionmarketing-sales"><p class="book__cal-loading">Loading available times…</p></div><details class="book__alt"><summary>Prefer we call you? Leave your details</summary>
+        <form class="form" id="lead-form" data-endpoint="" novalidate>
           <input type="hidden" name="niche" value="root">
           <div class="form__row">
             <label>Your name<input type="text" name="name" autocomplete="name" required></label>
@@ -411,7 +411,7 @@
             <p>We'll check availability in your area and get back to you within one business day.</p>
           </div>
         </form>
-        
+        </details></div>
       </div>
     </section>
   </main>
