@@ -190,7 +190,7 @@
   /* ---------- Sticky booking bar (mobile) ---------- */
   const sticky = $("#stickycta");
   if (sticky && "IntersectionObserver" in window) {
-    const hero = $(".slider"), book = $("#book"), footer = $(".footer");
+    const hero = $(".slider") || $(".hero"), book = $("#book"), footer = $(".footer");
     const state = new Map();
     const update = () => {
       const show = state.get(hero) === false && !state.get(book) && !state.get(footer);

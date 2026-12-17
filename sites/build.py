@@ -96,7 +96,11 @@ def render_header(n, site):
         ("faq", "FAQ", n.get("faq")),
     ]
     if n.get("nav"):  # a page can list its own menu: [["anchor", "Label"], ...]
-        links = [(a, label, True) for a, label in n["nav"]]
+        skip = set()
+        if n.get("layout") == "agency":
+            import agency
+            skip = agency.hidden_anchors(n)
+        links = [(a, label, a not in skip) for a, label in n["nav"]]
     nav = "\n        ".join(f'<a href="#{a}">{label}</a>' for a, label, on in links if on)
     return f"""
   <header class="header" id="top">
@@ -471,7 +475,7 @@ def render_footer(n, niches, site):
 
 def render_page(n, niches, site):
     canonical = canonical_url(n["slug"], site)
-    og = img(n["slides"][0]["image"], 1200)
+    og = img(n["hero"]["image"] if n.get("hero") else n["slides"][0]["image"], 1200)
     return f"""<!DOCTYPE html>
 <html lang="en" data-niche="{n["slug"]}">
 <head>
@@ -492,9 +496,32 @@ def render_page(n, niches, site):
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-niche="{n["slug"]}"{f' data-calendly="{e(calendly_url(n))}"' if calendly_url(n) else ""}>
+<body data-niche="{n["slug"]}"{' data-layout="agency"' if n.get("layout") == "agency" else ""}{f' data-calendly="{e(calendly_url(n))}"' if calendly_url(n) else ""}>
 {render_header(n, site)}
   <main>
+{render_agency(n, site) if n.get("layout") == "agency" else render_niche_main(n, niches, site)}
+  </main>
+{render_agency_footer(n, site) if n.get("layout") == "agency" else render_footer(n, niches, site)}
+{render_sticky(n)}
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
+"""
+
+
+def render_agency(n, site):
+    import agency
+    return agency.render_main(n, site)
+
+
+def render_agency_footer(n, site):
+    import agency
+    return agency.render_footer(n, site)
+
+
+def render_niche_main(n, niches, site):
+    return f"""
 {render_slider(n)}
 {render_industries(n, niches, site)}
 {render_cards(n, "services")}
@@ -504,15 +531,7 @@ def render_page(n, niches, site):
 {render_reviews(n)}
 {render_pricing(n)}
 {render_faq(n)}
-{render_book(n, site)}
-  </main>
-{render_footer(n, niches, site)}
-{render_sticky(n)}
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="assets/js/site.js"></script>
-</body>
-</html>
-"""
+{render_book(n, site)}"""
 
 
 # Brand colours per page: (dark shade, main colour, second colour).

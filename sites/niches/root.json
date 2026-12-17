@@ -1,375 +1,550 @@
 {
   "slug": "root",
-  "label": "HVAC",
-  "show_label": true,
+  "label": "Home",
+  "layout": "agency",
   "hide_industries": true,
   "_calendly_note": "Your Calendly event link. While it still contains YOUR-LINK, every booking button scrolls to the form instead of opening Calendly. Change it, run python3 build.py, push.",
   "calendly_url": "https://calendly.com/bastionmarketing-sales",
-  "title": "Bastion Marketing — HVAC Facebook & Instagram Ads Agency",
-  "description": "The Meta ads agency that only works with HVAC companies. Facebook and Instagram campaigns for AC and furnace replacements, tune-ups and maintenance plans that bring booked jobs and revenue. Month-to-month, you own the ad account.",
-  "cta": "Book a free 15-min call",
+  "title": "Bastion Marketing — Google & Meta Ads Agency for HVAC and Home Service Companies",
+  "description": "Google Ads, Meta Ads, landing pages and local SEO for local service businesses, with HVAC and home services first. Flat monthly fees, $0 markup on ad spend, and ad accounts you own.",
+  "cta": "Get your free ads audit",
   "nav": [
     [
       "services",
-      "What we run"
+      "Services"
     ],
     [
-      "why",
-      "Why HVAC only"
+      "results",
+      "Case studies"
+    ],
+    [
+      "how",
+      "How it works"
+    ],
+    [
+      "reviews",
+      "Reviews"
     ],
     [
       "pricing",
       "Pricing"
     ],
     [
+      "about",
+      "About"
+    ],
+    [
       "faq",
       "FAQ"
     ]
   ],
-  "topbar": {
-    "text": "The Meta ads agency that <strong>only works with HVAC companies</strong>, and only one per service area.",
-    "link": "Book a free call"
+  "hero": {
+    "eyebrow": "Google Ads and Meta Ads for HVAC and home service companies",
+    "title": "Turn ad spend into <span class=\"accent\">booked jobs</span>, not just clicks.",
+    "text": "Bastion Marketing runs Google and Facebook/Instagram ad campaigns for local service businesses, with HVAC and home services at the core. We tie every call and form back to the ad that produced it, and send you reports you can read in two minutes.",
+    "cta2": "See how it works",
+    "cta2_href": "#how",
+    "micro": "Booking takes about 60 seconds. No pitch, just a straight look at your ads.",
+    "trust": [
+      "Flat monthly fee",
+      "$0 markup on ad spend",
+      "You own your ad accounts",
+      "Month-to-month"
+    ],
+    "image": "https://images.unsplash.com/photo-1628133287836-40bd5453bed1",
+    "image_alt": "White house with a green lawn and trees",
+    "chips": [
+      {
+        "icon": "search",
+        "text": "Google Search & Local Services Ads"
+      },
+      {
+        "icon": "megaphone",
+        "text": "Facebook & Instagram ads"
+      },
+      {
+        "icon": "phone-call",
+        "text": "Every call tracked to its ad"
+      }
+    ]
   },
-  "slides": [
-    {
-      "image": "https://images.unsplash.com/photo-1628133287836-40bd5453bed1",
-      "alt": "White house with a green lawn and trees",
-      "position": "center",
-      "icon": "thermometer-snowflake",
-      "eyebrow": "The Meta ads agency that only works with HVAC",
-      "title": "Facebook & Instagram ads that fill your HVAC <span class=\"accent\">schedule</span>.",
-      "text": "We run Meta ad campaigns for HVAC companies, and nobody else. Replacements, installs, tune-ups and maintenance plans, built to bring you booked jobs and revenue, not just form fills."
-    },
-    {
-      "image": "https://images.unsplash.com/photo-1779941373840-a93f6e0d5db0",
-      "alt": "Grey metal roof on a house with white siding and a dormer window",
-      "position": "center",
-      "icon": "air-vent",
-      "eyebrow": "Replacements & installs",
-      "title": "More <span class=\"accent\">system replacements</span>, not just service calls.",
-      "text": "Campaigns aimed at homeowners in your service area with ageing AC units and furnaces, with offers that get them to book an estimate."
-    },
-    {
-      "image": "https://images.unsplash.com/photo-1761472823286-9f6093ed6663",
-      "alt": "Rainbow over a suburban neighborhood",
-      "position": "center",
-      "icon": "sun-snow",
-      "eyebrow": "Busy all year",
-      "title": "Summer AC, winter heat, <span class=\"accent\">busy shoulder seasons</span>.",
-      "text": "Seasonal campaigns that change with the weather, plus tune-up and maintenance-plan pushes for spring and fall, so your techs stay busy between the rushes."
-    }
-  ],
-  "checks": [
-    "Only HVAC companies, nothing else",
-    "One HVAC company per service area",
-    "Month-to-month, you own the ad account"
-  ],
-  "services": {
-    "eyebrow": "What we run",
-    "title": "Meta ad campaigns built for <span class=\"accent\">HVAC revenue</span>",
-    "text": "Everything it takes to turn Facebook and Instagram into booked HVAC jobs, run for you.",
+  "industries_marquee": {
+    "label": "Trades we work with",
+    "items": [
+      "HVAC",
+      "Plumbing",
+      "Roofing",
+      "Electrical",
+      "Garage doors",
+      "Pest control",
+      "Water damage restoration",
+      "Remodeling",
+      "Landscaping",
+      "Pool service",
+      "House cleaning",
+      "Painting",
+      "Tree service",
+      "Appliance repair",
+      "Solar",
+      "Locksmiths"
+    ]
+  },
+  "stats": {
+    "_note": "PLACEHOLDERS: hidden until an item has real, verifiable numbers and \"placeholder\": false.",
     "items": [
       {
-        "icon": "air-vent",
-        "title": "Replacement & install campaigns",
-        "text": "Your highest-value jobs: new AC, furnace and heat pump systems for homeowners with ageing equipment."
+        "value": "[Years running ads]",
+        "label": "years running paid ads",
+        "placeholder": true
       },
       {
-        "icon": "wrench",
-        "title": "Tune-ups & maintenance plans",
-        "text": "Fill the calendar and build recurring revenue with tune-up offers and maintenance-plan sign-ups."
+        "value": "[Ad spend managed]",
+        "label": "ad spend managed",
+        "placeholder": true
       },
       {
-        "icon": "sun-snow",
-        "title": "Seasonal campaigns",
-        "text": "AC in summer, heating in winter, switched on and scaled as the weather turns in your area."
+        "value": "[Clients served]",
+        "label": "clients served",
+        "placeholder": true
       },
       {
-        "icon": "siren",
-        "title": "Emergency repair",
-        "text": "No-cool and no-heat campaigns ready to turn on during heatwaves and cold snaps."
-      },
-      {
-        "icon": "clapperboard",
-        "title": "Ad creative & video ads",
-        "text": "We write, design and edit the ads: images and short videos, ideally built from your real trucks, techs and jobs."
-      },
-      {
-        "icon": "message-square-text",
-        "title": "Lead forms + instant follow-up",
-        "text": "Facebook lead forms with qualifying questions, and an instant text to every new lead so they hear from you first."
-      },
-      {
-        "icon": "repeat",
-        "title": "Retargeting",
-        "text": "Stay in front of homeowners who watched your videos or visited your page but haven't booked yet."
-      },
-      {
-        "icon": "chart-column",
-        "title": "Reporting on jobs & revenue",
-        "text": "Cost per lead, booked jobs and revenue from your ads, not just clicks and likes."
+        "value": "[Leads generated]",
+        "label": "leads generated for clients",
+        "placeholder": true
       }
     ]
   },
   "problems": {
-    "eyebrow": "Problems we solve",
-    "title": "Sound <span class=\"accent\">familiar</span>?",
-    "text": "What HVAC owners tell us when marketing isn't working, and how our Meta campaigns deal with each one.",
+    "eyebrow": "Sound familiar?",
+    "title": "Your ads <span class=\"accent\">should</span> be working. Here's why they aren't.",
+    "text": "In most accounts we look at, the platform isn't the problem. A handful of fixable mistakes are.",
     "items": [
       {
-        "icon": "sun-snow",
-        "title": "Feast or famine seasons",
-        "pain": "Slammed in the summer and winter rush, then phones go quiet in spring and fall while payroll keeps running.",
-        "fix": "Shoulder-season Meta campaigns for tune-ups, maintenance plans and planned replacements, turned up when emergency calls drop off."
+        "icon": "flame",
+        "title": "Budget leaking to the wrong people",
+        "text": "Loose keywords, no exclusions and audiences that are too wide spend your money on people who were never going to book."
       },
       {
-        "icon": "users",
-        "title": "Shared leads from HomeAdvisor, Angi and Thumbtack",
-        "pain": "You pay for a lead that went to four other contractors, then race them on price.",
-        "fix": "Leads from your own Facebook and Instagram ads, in your own ad account. Every lead is yours alone."
+        "icon": "eye-off",
+        "title": "No idea which ads bring jobs",
+        "text": "Without call and form tracking, nobody knows what's working, and neither does Google's or Meta's algorithm."
       },
       {
-        "icon": "thumbs-down",
-        "title": "Boosted posts that went nowhere",
-        "pain": "You boosted a few posts, got some likes and zero booked jobs.",
-        "fix": "Real lead campaigns: the right audience, an offer worth responding to, a qualifying lead form and fast follow-up."
+        "icon": "file-text",
+        "title": "Reports that measure the wrong things",
+        "text": "Impressions and clicks look busy. What matters is what each lead and each booked job cost you."
       },
       {
-        "icon": "filter",
-        "title": "Price shoppers and junk leads",
-        "pain": "Tire-kickers, renters, wrong service areas and people who only want the cheapest quote.",
-        "fix": "Lead forms that ask the right questions (homeowner, zip code, repair or replace) and offers aimed at the jobs you actually want."
-      },
-      {
-        "icon": "timer",
-        "title": "Leads go cold before you call",
-        "pain": "By the time you call back after a job, the homeowner has booked someone else.",
-        "fix": "Every new lead gets an instant text, and you get an alert, so you're first in line even when you're on a roof."
-      },
-      {
-        "icon": "building-2",
-        "title": "Outspent by the big franchises",
-        "pain": "National brands with huge budgets own the search results and the local radio.",
-        "fix": "Facebook and Instagram put your local trucks and techs in the feeds of homeowners in your exact towns, without a bidding war."
+        "icon": "trending-down",
+        "title": "Spending more, getting less",
+        "text": "Raising the budget on a messy account usually raises the cost per lead too. Growth needs structure, testing and fresh ads."
       }
-    ]
+    ],
+    "after": "Each of these can be fixed. Here's what we do about them."
   },
-  "why": {
-    "eyebrow": "Why HVAC only",
-    "title": "We only work with <span class=\"accent\">HVAC companies</span>",
-    "text": "No dentists, no roofers, no restaurants. One trade means everything we build is made for how HVAC customers buy.",
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Everything your ads need to <span class=\"accent\">pay for themselves</span>",
+    "text": "One team that plans, builds, tracks and reports on your campaigns, working inside accounts you own.",
     "items": [
       {
-        "icon": "calendar-range",
-        "title": "We know your seasons",
-        "text": "When to push AC, when to switch to heating, and how to keep crews busy in spring and fall."
+        "icon": "search",
+        "title": "Google Ads management",
+        "text": "Show up when homeowners search for the service you offer, in the areas you cover.",
+        "bullets": [
+          "Search and Local Services Ads",
+          "Call-focused campaigns",
+          "Call and form tracking with GA4 and Tag Manager"
+        ],
+        "tag": "Calls from people searching now"
       },
       {
-        "icon": "badge-dollar-sign",
-        "title": "We know the jobs that pay",
-        "text": "Campaigns aimed at replacements, installs and maintenance plans, not just cheap service calls."
+        "icon": "megaphone",
+        "title": "Meta Ads (Facebook & Instagram)",
+        "text": "Put your offer in front of homeowners in your area before they ever search.",
+        "bullets": [
+          "Lead campaigns with qualifying forms",
+          "Ad and offer testing every month",
+          "Pixel, Conversions API and retargeting"
+        ],
+        "tag": "Demand for replacements, tune-ups and offers"
       },
       {
-        "icon": "clapperboard",
-        "title": "Creative made for HVAC",
-        "text": "Ads with your trucks, your techs and real homes, written in the words homeowners use when the AC quits."
+        "icon": "layout-template",
+        "title": "Landing pages",
+        "text": "A page built for one service and one offer, so more of your paid clicks turn into calls.",
+        "bullets": [
+          "Tap-to-call and short quote forms",
+          "Loads fast on phones",
+          "Headline and offer testing"
+        ],
+        "tag": "More jobs from the same budget"
       },
       {
         "icon": "map-pin",
-        "title": "One HVAC company per area",
-        "text": "We never run ads for two competitors in the same service area. Once your area is taken, it's closed."
+        "title": "Local SEO & Google Business Profile",
+        "text": "Get found in the map results when people nearby search for your trade.",
+        "bullets": [
+          "Profile setup and clean-up",
+          "A steady system for asking for reviews",
+          "Service and area pages"
+        ],
+        "tag": "Calls without paying per click"
       }
     ]
   },
-  "bands": {
-    "problems": {
-      "title": "Want to know which of these is <span class=\"accent\">costing you jobs</span>?",
-      "text": "Book a free 15-minute call. We'll look at your current ads (or the lack of them) and show you how Meta ads could work in your service area.",
-      "points": [
-        "15 minutes",
-        "No obligation",
-        "We check your service area is still open"
-      ]
-    },
-    "faq": {
-      "title": "Still have questions? <span class=\"accent\">Ask us directly</span>.",
-      "text": "A short call with a real person, not a sales script. If ads aren't a fit for your company yet, we'll tell you.",
-      "points": [
-        "Free 15-minute call",
-        "Month-to-month if you go ahead",
-        "One HVAC company per area"
-      ]
-    }
-  },
-  "vsl": {
-    "eyebrow": "Watch first",
-    "title": "How we turn Meta ad spend into booked HVAC jobs",
-    "text": "A short walkthrough of the Facebook and Instagram system we run for HVAC companies: campaigns, creative, lead forms, instant follow-up and reporting.",
-    "video_title": "The Bastion HVAC Meta ads system",
-    "duration": "10 min",
-    "embed": "",
+  "who": {
+    "eyebrow": "Who we help",
+    "title": "Built for <span class=\"accent\">HVAC and home service</span> companies",
+    "text": "Heating and cooling contractors come first, followed by plumbers, roofers, electricians and other trades that depend on the phone ringing. We get you in front of people nearby who need you now, and make sure every call gets counted.",
     "points": [
-      "Why boosted posts don't book jobs",
-      "The campaigns that keep HVAC crews busy all year",
-      "How we check if Meta ads will work in your area before you spend"
+      "Every call, form and booking traced back to the ad that produced it",
+      "Ads aimed at high-intent searches and homeowners in your service area, with the junk filtered out",
+      "Ongoing work to bring your cost per lead and cost per booked job down"
+    ],
+    "cta": "Audit my ads",
+    "trades_title": "Trades we focus on",
+    "trades": [
+      "HVAC",
+      "Plumbing",
+      "Roofing",
+      "Electrical",
+      "Garage doors",
+      "Pest control",
+      "Water damage",
+      "Remodeling"
+    ],
+    "trades_note": "We also take on other local service businesses where the numbers make sense. Ask us on the call."
+  },
+  "results": {
+    "eyebrow": "Case studies",
+    "title": "Real accounts. <span class=\"accent\">Real numbers.</span>",
+    "text": "Results from accounts we run, shared with our clients' permission.",
+    "_note": "PLACEHOLDERS: hidden until an item has real client results and \"placeholder\": false.",
+    "items": [
+      {
+        "tag": "[Platform · Trade]",
+        "client": "[Client type and city]",
+        "metrics": [
+          "[Real metric 1]",
+          "[Real metric 2]",
+          "[Real metric 3]"
+        ],
+        "placeholder": true
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From free audit to <span class=\"accent\">profitable ads</span> in four steps",
+    "text": "Clear steps, built around your numbers.",
+    "steps": [
+      {
+        "title": "Free audit",
+        "text": "We go through your current ads, tracking and landing pages and show you where money is slipping away and what to fix first.",
+        "when": "Days 1–3"
+      },
+      {
+        "title": "Set the foundation",
+        "text": "Tracking, account structure, keywords, audiences and offers. Getting this right makes everything after it cheaper.",
+        "when": "Weeks 1–2"
+      },
+      {
+        "title": "Launch and test",
+        "text": "Campaigns and ads go live. We test quickly, cut what isn't working and put more behind what is.",
+        "when": "Weeks 2–6"
+      },
+      {
+        "title": "Scale what works",
+        "text": "Budget moves to proven campaigns. Each month you get a short report on leads, booked jobs and cost, and a call to go through it.",
+        "when": "Month 2 onwards"
+      }
     ]
   },
   "reviews": {
-    "eyebrow": "Results",
-    "title": "What HVAC owners say",
-    "text": "Feedback from the HVAC companies we work with.",
-    "_note": "PLACEHOLDERS: this section stays hidden until at least one item has \"placeholder\": false (or the key removed). Only add real client quotes and real results.",
+    "eyebrow": "Reviews",
+    "title": "What clients <span class=\"accent\">say</span>",
+    "text": "",
+    "_note": "PLACEHOLDERS: hidden until an item has a real client quote and \"placeholder\": false.",
     "items": [
       {
-        "quote": "[Real quote from an HVAC client]",
-        "name": "[Client name or 'Owner']",
-        "role": "[Company type and city]",
-        "result": "[Real, measurable result]",
+        "quote": "[Real client quote]",
+        "name": "[Name]",
+        "role": "[Company · trade · city]",
         "placeholder": true
       }
     ]
   },
   "pricing": {
-    "title": "Simple plans. No long contracts.",
-    "text": "A flat management fee. Your ad budget is paid straight to Meta from your own card, in your own ad account, so you always see exactly what was spent.",
-    "note": "Cancel any month. Ad spend is separate and paid directly to Meta.",
+    "eyebrow": "Pricing",
+    "title": "Flat monthly fees. <span class=\"accent\">Your ad budget stays yours.</span>",
+    "text": "You pay Google and Meta directly from your own card. You pay us one flat fee to run everything. Prices below are our fees only.",
+    "facts": [
+      "$0 markup on ad spend",
+      "Ad spend billed to your own card",
+      "Monthly report and a call",
+      "Month-to-month"
+    ],
     "plans": [
       {
-        "name": "Launch",
-        "desc": "For owner-operators who want a steady flow of booked jobs.",
-        "price": "From $1,500",
+        "kind": "Monthly plan",
+        "name": "Google Ads",
+        "desc": "For HVAC, plumbing and roofing companies that want calls from people searching right now.",
+        "price": "$2,000",
         "period": "mo",
+        "budget": "+ your ad budget, paid to Google",
         "features": [
-          "Facebook + Instagram lead campaign",
-          "Image and short video ads",
-          "Lead form with instant text follow-up",
-          "Monthly report: cost per lead, booked jobs, revenue",
-          "Monthly strategy call"
+          "Google Search and Local Services Ads",
+          "Call and form tracking installed",
+          "Search terms and negative keywords reviewed weekly",
+          "Monthly report plus a review call"
         ],
-        "cta": "Get started"
+        "cta": "Get your free ads audit"
       },
       {
-        "name": "Growth",
-        "desc": "For shops with several trucks to keep busy all year.",
-        "price": "From $2,800",
+        "kind": "Monthly plan",
+        "name": "Google + Meta",
+        "badge": "Best value · save $500/mo",
+        "featured": true,
+        "desc": "Catch searchers on Google and reach everyone else in your area on Facebook and Instagram.",
+        "price": "$3,500",
         "period": "mo",
+        "budget": "+ your ad budget, paid to Google and Meta",
         "features": [
-          "Replacement, tune-up and seasonal campaigns",
-          "New creative every month, including video ads",
-          "Retargeting",
-          "Instant follow-up on every lead",
-          "Bi-weekly calls"
+          "Everything in both single-platform plans",
+          "One plan covering Google and Meta",
+          "Cost per lead compared across platforms",
+          "Monthly report plus a review call"
         ],
-        "cta": "Book a strategy call",
-        "featured": true
+        "cta": "Get your free ads audit"
       },
       {
-        "name": "Dominate",
-        "desc": "For multi-location HVAC companies.",
-        "price": "Custom",
-        "period": "",
+        "kind": "Monthly plan",
+        "name": "Meta Ads",
+        "desc": "For home service companies that sell well with offers, photos and video.",
+        "price": "$2,000",
+        "period": "mo",
+        "budget": "+ your ad budget, paid to Meta",
         "features": [
-          "Everything in Growth",
-          "Campaigns for every location",
-          "Weekly creative testing",
-          "Dedicated strategist"
+          "Facebook and Instagram lead campaigns",
+          "Regular testing of ads and offers",
+          "Retargeting with pixel and Conversions API",
+          "Monthly report plus a review call"
         ],
-        "cta": "Talk to us"
+        "cta": "Get your free ads audit"
+      },
+      {
+        "kind": "Monthly plan",
+        "name": "Local SEO",
+        "desc": "For businesses that want to rank in the map results and get calls without paying per click.",
+        "price": "$2,500",
+        "period": "mo",
+        "budget": "No ad budget needed",
+        "features": [
+          "Google Business Profile optimisation",
+          "Technical and on-page fixes",
+          "Pages for each service and area",
+          "Monthly report plus a review call"
+        ],
+        "cta": "Get your free ads audit"
+      },
+      {
+        "kind": "One-time build",
+        "name": "Landing page",
+        "desc": "One focused page for one service and one offer, matched to your ads.",
+        "from": "from",
+        "price": "$1,000",
+        "period": "page",
+        "budget": "One-time price",
+        "features": [
+          "Tap-to-call button on mobile",
+          "Short quote form and review section",
+          "Loads fast on phones",
+          "Calls and forms tracked"
+        ],
+        "cta": "Get a quote"
+      },
+      {
+        "kind": "One-time build",
+        "name": "Website",
+        "desc": "A full site with a page for each service and each area you cover.",
+        "from": "from",
+        "price": "$3,000",
+        "budget": "One-time price",
+        "features": [
+          "A page for every service and area",
+          "Designed for phones first",
+          "SEO groundwork in place",
+          "Analytics and call tracking"
+        ],
+        "cta": "Get a quote"
+      }
+    ],
+    "note": "Monthly prices are Bastion Marketing management fees in USD. Ad spend is never included and never marked up. One-time build prices are confirmed after a short call.",
+    "billing": [
+      {
+        "title": "You control the ad budget",
+        "text": "Google and Meta charge the card on your own ad account. You set the daily budget; we'll recommend one."
+      },
+      {
+        "title": "We charge one flat fee",
+        "text": "Your plan price stays the same each month, even when you raise your ad budget."
+      },
+      {
+        "title": "You see what it brought in",
+        "text": "A monthly report on calls, forms and cost per lead, plus a call to walk through it."
       }
     ]
   },
-  "faq": {
-    "eyebrow": "Straight answers",
-    "title": "Questions HVAC owners <span class=\"accent\">ask us first</span>",
-    "text": "The honest answers to what we hear on almost every call.",
-    "groups": [
+  "about": {
+    "eyebrow": "About Bastion Marketing",
+    "title": "The team <span class=\"accent\">inside your ad account</span>",
+    "paragraphs": [
+      "Bastion Marketing is a paid ads agency for local service businesses, with HVAC and home services as our main focus. We work with companies in the US, the UK and Australia.",
+      "We look at ads the way an owner does: what did it cost, and what did it bring back? Your campaigns run in accounts you own, and you always know who is working on them and what they changed."
+    ],
+    "values": [
       {
-        "title": "About Meta ads for HVAC",
-        "items": [
-          {
-            "q": "Do Facebook ads work for HVAC?",
-            "a": "They can work very well, because homeowners scroll Facebook and Instagram every day and see your offer before they ever search. They're strongest for replacements, installs, tune-ups and maintenance plans. Urgent no-heat calls are often searched on Google instead, and we'll say so. On the free call we'll tell you honestly whether Meta ads fit your area and your offers."
-          },
-          {
-            "q": "I tried boosting posts and it didn't work.",
-            "a": "That's normal. Boosting optimises for likes and comments, not booked jobs. We run proper lead campaigns: targeted to homeowners in your service area, with a real offer, a lead form that qualifies people, instant follow-up and creative we keep testing."
-          },
-          {
-            "q": "Aren't Facebook leads low quality?",
-            "a": "They can be when the form is too easy and nobody calls back fast. We add qualifying questions (homeowner, zip code, repair or replace), text every lead instantly, and ask you which leads turned into jobs so we can optimise for booked work, not cheap form fills."
-          },
-          {
-            "q": "How much ad spend do I need?",
-            "a": "It depends on the size of your service area and how many jobs you want. We'll recommend a starting budget on the call, based on your area and your average job value. You pay it straight to Meta from your own card and can change it any time."
-          },
-          {
-            "q": "Who makes the ads?",
-            "a": "We do: the copy, images and short videos. The ads that work best use your real trucks, techs and jobs, so we'll tell you exactly what to film on your phone and do the editing for you."
-          },
-          {
-            "q": "How fast will I see results?",
-            "a": "Leads can start coming in within the first days of a campaign going live. The first few weeks are for testing offers and creative, so judge us on booked jobs over the first couple of months, not the first week. On the call we'll give you a realistic picture for your area and season."
-          }
-        ]
+        "icon": "badge-dollar-sign",
+        "title": "Jobs over vanity metrics",
+        "text": "Cost per lead and cost per booked job are the numbers we report on."
       },
       {
-        "title": "About working with us",
-        "items": [
-          {
-            "q": "Why do you only work with HVAC companies?",
-            "a": "Because focus wins. We know the seasons, the offers and the jobs that pay in HVAC, so we don't learn your trade on your budget. And we only take one HVAC company per service area, so we never run ads against our own client."
-          },
-          {
-            "q": "We got burned by a marketing agency before.",
-            "a": "That's the most common thing we hear. So the Meta ad account, the pages and every lead are yours from day one. You see every dollar spent and every lead that came in. If we're not earning our fee, you can leave any month and take everything with you."
-          },
-          {
-            "q": "Do you lock me into a long contract?",
-            "a": "No. Plans are month-to-month. There's no 6 or 12-month commitment. Cancel any month."
-          },
-          {
-            "q": "Do you guarantee results?",
-            "a": "We won't promise you a number of jobs before we've seen your market. Anyone who does is guessing. What we do promise: no long contract, full transparency on spend, leads and booked jobs, and an honest answer on the first call if we don't think Meta ads will work for you."
-          },
-          {
-            "q": "How much does it cost, really?",
-            "a": "A flat monthly management fee (plans are listed above), plus the ad budget you choose, paid straight to Meta from your own card. Nothing is marked up on your ad spend, because it never passes through us."
-          },
-          {
-            "q": "I get enough work from word of mouth / I'm too busy.",
-            "a": "Referrals are great, but you can't turn them up when the schedule goes quiet. Most HVAC companies are too busy for two seasons and too quiet for the other two, so we aim the ads at the slow months and at the jobs you actually want. If you're booked out all year, we'll tell you it isn't the right time."
-          },
-          {
-            "q": "I already pay for HomeAdvisor or Angi.",
-            "a": "Keep them while we build your own lead flow. Meta leads come from your own ads, so nobody else gets them, and you're not paying a marketplace for every customer forever."
-          }
-        ]
+        "icon": "eye",
+        "title": "Full transparency",
+        "text": "Your accounts, your data, every number visible to you."
+      },
+      {
+        "icon": "wrench",
+        "title": "Focused on the trades",
+        "text": "HVAC and home services are what we know best."
+      },
+      {
+        "icon": "message-square-text",
+        "title": "Reports in plain English",
+        "text": "A short monthly report and a real conversation about it."
       }
     ]
   },
   "book": {
-    "eyebrow": "Book a free 15-min call",
-    "title": "Book your free HVAC growth call",
-    "text": "15 minutes on the phone. We look at your current ads and your service area, check your area is still open, and afterwards send you a Meta ads plan for your next season.",
+    "eyebrow": "Free ads audit",
+    "title": "Find out where your ad budget is leaking",
+    "text": "Book a free call at a time that suits you. We'll look at your ads, tracking and landing pages and tell you honestly what we'd fix first, even if you never hire us.",
     "points": [
-      "Pick a time that suits you",
-      "No obligation, no hard sell",
-      "We'll tell you honestly if ads aren't a fit yet"
+      "Reviewed by a real ads specialist",
+      "Next steps you can use either way",
+      "Free, no obligation"
     ],
-    "business_label": "Company name",
-    "type_label": "What you do most",
+    "business_label": "Business name",
+    "type_label": "Type of business",
     "type_options": [
-      "Residential HVAC",
-      "Commercial HVAC",
-      "Residential + commercial",
-      "Mostly installs / replacements",
-      "Mostly service & repair"
+      "HVAC",
+      "Plumbing",
+      "Roofing",
+      "Electrical",
+      "Other home service",
+      "Other local business"
     ],
-    "button": "Request my free call",
+    "button": "Request my free audit",
     "alt_label": "Prefer we call you? Leave your details"
   },
-  "sticky_cta": {
-    "note": "15 min · free · no obligation"
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, <span class=\"accent\">answered</span>",
+    "text": "The things owners ask us most before they book.",
+    "items": [
+      {
+        "q": "How much does it cost to work with you?",
+        "a": "A flat monthly management fee: $2,000 for Google Ads or Meta Ads, $3,500 for both, or $2,500 for local SEO. Landing pages start at $1,000 and websites at $3,000, one-time. Your ad budget is separate and paid straight to Google or Meta."
+      },
+      {
+        "q": "What ad budget do I need?",
+        "a": "It depends on your trade, your service area and how many jobs you want. We'll suggest a starting budget on the call based on your numbers, and you can change it any time."
+      },
+      {
+        "q": "How fast will I see results?",
+        "a": "New campaigns can start bringing calls within the first weeks. The first month or two is for testing, so judge us on cost per lead and booked jobs over that period, not the first few days. SEO takes longer, usually months."
+      },
+      {
+        "q": "Do you work with businesses outside the US?",
+        "a": "Yes. We work with local service businesses in the US, the UK and Australia."
+      },
+      {
+        "q": "Will I own my ad accounts and data?",
+        "a": "Yes. Ads run in accounts your business owns and pays for. If you leave, the accounts, history and data stay with you."
+      },
+      {
+        "q": "What do you need from us to get started?",
+        "a": "Access to your ad accounts (or we'll help you set them up), a short call about your services, areas and best jobs, and someone to answer the leads."
+      },
+      {
+        "q": "Do you only do Google Ads?",
+        "a": "No. We run Google Ads and Meta Ads (Facebook and Instagram), build landing pages and websites, and handle local SEO."
+      },
+      {
+        "q": "How will I know it's working?",
+        "a": "We track calls and forms back to the ads and send a monthly report on leads, cost per lead and booked jobs, followed by a call to go through it."
+      }
+    ]
   },
-  "footer_about": "The Meta ads agency that only works with HVAC companies. Facebook and Instagram campaigns that bring heating and cooling contractors booked jobs and revenue. One HVAC company per service area."
+  "final": {
+    "title": "Ready for more calls and <span class=\"accent\">booked jobs</span>?",
+    "text": "Book your free ads audit, or email us a question.",
+    "button": "Book a free growth call"
+  },
+  "sticky_cta": {
+    "note": "Free · no obligation"
+  },
+  "footer": {
+    "about": "Bastion Marketing runs Google Ads, Meta Ads and local SEO for local service businesses, with HVAC and home services first. We work with companies in the US, the UK and Australia.",
+    "columns": [
+      {
+        "title": "Services",
+        "links": [
+          [
+            "Google Ads",
+            "#services"
+          ],
+          [
+            "Meta Ads",
+            "#services"
+          ],
+          [
+            "Landing pages",
+            "#services"
+          ],
+          [
+            "Local SEO",
+            "#services"
+          ]
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          [
+            "How it works",
+            "#how"
+          ],
+          [
+            "Pricing",
+            "#pricing"
+          ],
+          [
+            "About",
+            "#about"
+          ],
+          [
+            "FAQ",
+            "#faq"
+          ],
+          [
+            "Free audit",
+            "#book"
+          ]
+        ]
+      }
+    ]
+  },
+  "footer_about": "Google Ads, Meta Ads and local SEO for local service businesses."
 }
