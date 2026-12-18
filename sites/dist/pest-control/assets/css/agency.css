@@ -227,6 +227,10 @@ section { padding: 96px 0; scroll-margin-top: 74px; }
 .plan__price b { font: 800 48px/1 var(--display); letter-spacing: -.02em; }
 .plan__price small { font-size: 15px; color: var(--slate); font-weight: 600; }
 .plan__budget { margin: 6px 0 0; font-size: 14px; color: var(--slate); }
+.plans--two { grid-template-columns: repeat(2, 1fr); max-width: 920px; margin-inline: auto; }
+.plan__terms { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.plan__terms li { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600; color: var(--ink); }
+.plan__terms li::before { content: ""; flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--green); }
 .plan .ticks { flex: 1; align-content: start; padding-top: 18px; border-top: 1px solid var(--line); }
 .fine { margin: 28px 0 0; text-align: center; font-size: 14px; color: var(--slate); }
 .billing { margin-top: 72px; }
@@ -407,6 +411,7 @@ section { padding: 96px 0; scroll-margin-top: 74px; }
   .lead { font-size: 17px; }
   .ctas .btn { width: 100%; }
   .g4, .g3, .row2, .vals, .tl { grid-template-columns: 1fr; }
+  .plans--two { grid-template-columns: 1fr; }
   .tl-step::after { display: none; }
   .hero-visual { padding: 30px 6px 40px; }
   .float { font-size: 12px; padding: 8px 10px; max-width: 190px; }

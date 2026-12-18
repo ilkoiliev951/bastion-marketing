@@ -6,7 +6,7 @@
   "_calendly_note": "Your Calendly event link. While it still contains YOUR-LINK, every booking button scrolls to the form instead of opening Calendly. Change it, run python3 build.py, push.",
   "calendly_url": "https://calendly.com/bastionmarketing-sales/30min",
   "title": "Bastion Marketing — Google & Meta Ads for HVAC Companies",
-  "description": "Google Ads, Meta Ads, landing pages and local SEO for HVAC companies only. More AC, furnace and heat pump calls. Flat monthly fees, $0 markup on ad spend, and ad accounts you own.",
+  "description": "Google Ads, Meta Ads, landing pages and local SEO for HVAC companies only. More AC, furnace and heat pump calls. Plans from $590/month, $0 markup on ad spend, and ad accounts you own.",
   "cta": "Book a 15-min call",
   "nav": [
     [
@@ -46,10 +46,10 @@
     "cta2_href": "#how",
     "micro": "Takes 60 seconds to book. No pitch, just a straight look at your HVAC ads.",
     "trust": [
-      "Flat monthly fee",
+      "Plans from $590/month",
       "$0 markup on ad spend",
       "You own your ad accounts",
-      "Month-to-month"
+      "Month-to-month option"
     ],
     "chips": [
       {
@@ -345,124 +345,68 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Flat monthly fees. <span class=\"mark\">Your ad budget stays yours.</span>",
-    "text": "You pay Google and Meta directly from your own card. You pay us one flat fee to run everything. Prices below are our fees only.",
+    "title": "Two simple offers. <span class=\"mark\">Your ad budget stays yours.</span>",
+    "text": "You pay Google and Meta directly from your own card. You pay us one fixed fee to run everything. Prices below are our fees only.",
     "facts": [
       "$0 markup on ad spend",
       "Ad spend billed to your own card",
-      "Monthly report and a call",
-      "Month-to-month"
+      "You own your ad accounts",
+      "Monthly report and a call"
     ],
     "plans": [
       {
         "kind": "Monthly plan",
-        "name": "Google Ads",
-        "desc": "For HVAC companies that want calls from homeowners searching for repair or a new system right now.",
-        "price": "$2,000",
-        "period": "mo",
-        "budget": "+ your ad budget, paid to Google",
-        "features": [
-          "Google Search and Local Services Ads",
-          "Call and form tracking installed",
-          "Search terms and negative keywords reviewed weekly",
-          "Monthly report plus a review call"
-        ],
-        "cta": "Book a 15-min call",
-        "code": "G"
-      },
-      {
-        "kind": "Monthly plan",
-        "name": "Google + Meta",
-        "badge": "Best value · save $500/mo",
-        "featured": true,
-        "desc": "Catch searchers on Google and reach everyone else in your area on Facebook and Instagram.",
-        "price": "$3,500",
-        "period": "mo",
-        "budget": "+ your ad budget, paid to Google and Meta",
-        "features": [
-          "Everything in both single-platform plans",
-          "One plan covering Google and Meta",
-          "Cost per lead compared across platforms",
-          "Monthly report plus a review call"
-        ],
-        "cta": "Book a 15-min call",
-        "code": "G+M"
-      },
-      {
-        "kind": "Monthly plan",
         "name": "Meta Ads",
-        "desc": "For HVAC companies that sell well with replacement offers, tune-up specials and maintenance plans.",
-        "price": "$2,000",
-        "period": "mo",
-        "budget": "+ your ad budget, paid to Meta",
+        "code": "M",
+        "desc": "Facebook and Instagram ads that bring in HVAC leads, run for one flat monthly fee.",
+        "price": "$590",
+        "per": "/month flat fee",
+        "terms": [
+          "+ $500 one-time setup fee",
+          "Month-to-month, cancel anytime"
+        ],
+        "budget": "+ your ad budget, paid directly to Meta",
         "features": [
           "Facebook and Instagram lead campaigns",
           "Regular testing of ads and offers",
           "Retargeting with pixel and Conversions API",
           "Monthly report plus a review call"
         ],
-        "cta": "Book a 15-min call",
-        "code": "M"
+        "cta": "Book a 15-min call"
       },
       {
-        "kind": "Monthly plan",
-        "name": "Local SEO",
-        "desc": "For HVAC companies that want to rank in the map results and get calls without paying per click.",
-        "price": "$2,500",
-        "period": "mo",
-        "budget": "No ad budget needed",
-        "features": [
-          "Google Business Profile optimisation",
-          "Technical and on-page fixes",
-          "Pages for each service and area",
-          "Monthly report plus a review call"
-        ],
-        "cta": "Book a 15-min call",
-        "code": "SEO"
-      },
-      {
-        "kind": "One-time build",
-        "name": "Landing page",
-        "desc": "One focused page for one HVAC service and one offer, matched to your ads.",
-        "from": "from",
+        "kind": "2-month package",
+        "name": "Full funnel package",
+        "code": "ALL",
+        "featured": true,
+        "badge": "Recommended",
+        "desc": "Ads on both platforms, SEO, a new page and a funnel built to turn clicks into booked jobs.",
         "price": "$1,000",
-        "period": "page",
-        "budget": "One-time price",
-        "features": [
-          "Tap-to-call button on mobile",
-          "Short quote form and review section",
-          "Loads fast on phones",
-          "Calls and forms tracked"
+        "per": "for 2 months",
+        "terms": [
+          "No setup fee",
+          "2-month commitment"
         ],
-        "cta": "Get a quote",
-        "code": "LP"
-      },
-      {
-        "kind": "One-time build",
-        "name": "Website",
-        "desc": "A full HVAC site with a page for each service and each area you cover.",
-        "from": "from",
-        "price": "$3,000",
-        "budget": "One-time price",
+        "budget": "+ your ad budget, paid directly to Google and Meta",
         "features": [
-          "A page for every service and area",
-          "Designed for phones first",
-          "SEO groundwork in place",
-          "Analytics and call tracking"
+          "Meta Ads (Facebook + Instagram)",
+          "Google Ads",
+          "SEO",
+          "A new website or landing page",
+          "Full funnel optimisation"
         ],
-        "cta": "Get a quote",
-        "code": "WEB"
+        "cta": "Book a 15-min call"
       }
     ],
-    "note": "Monthly prices are Bastion Marketing management fees in USD. Ad spend is never included and never marked up. One-time build prices are confirmed after a short call.",
+    "note": "Prices are Bastion Marketing fees in USD. Ad spend is never included and never marked up.",
     "billing": [
       {
         "title": "You control the ad budget",
         "text": "Google and Meta charge the card on your own ad account. You set the daily budget; we'll recommend one."
       },
       {
-        "title": "We charge one flat fee",
-        "text": "Your plan price stays the same each month, even when you raise your ad budget."
+        "title": "We charge one fixed fee",
+        "text": "Our fee stays the same even when you raise your ad budget."
       },
       {
         "title": "You see what it brought in",
@@ -538,7 +482,7 @@
     "items": [
       {
         "q": "How much does it cost to work with you?",
-        "a": "A flat monthly management fee: $2,000 for Google Ads or Meta Ads, $3,500 for both, or $2,500 for local SEO. Landing pages start at $1,000 and websites at $3,000, one-time. Your ad budget is separate and paid straight to Google or Meta."
+        "a": "Two options. Meta Ads management is $590/month flat plus a $500 one-time setup fee, month-to-month. Or the full funnel package is $1,000 for 2 months with no setup fee and a 2-month commitment: Meta Ads, Google Ads, SEO, a new website or landing page and full funnel optimisation. Your ad budget is separate and paid straight to Google or Meta."
       },
       {
         "q": "What ad budget do I need?",
@@ -566,7 +510,7 @@
       },
       {
         "q": "Do you only do Google Ads?",
-        "a": "No. We run Google Ads and Meta Ads (Facebook and Instagram), build landing pages and websites, and handle local SEO."
+        "a": "No. We run Meta Ads (Facebook and Instagram) and Google Ads, build landing pages and websites, and handle SEO. The full funnel package covers all of it."
       },
       {
         "q": "How will I know it's working?",

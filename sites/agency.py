@@ -321,14 +321,16 @@ def pricing(n):
         feats = "".join(f"<li>{e(f)}</li>" for f in pl["features"])
         featured = pl.get("featured")
         price_from = f'<small class="from">{e(pl["from"])}</small>' if pl.get("from") else ""
-        period = f'<small>/{e(pl["period"])}</small>' if pl.get("period") else ""
+        period = f'<small>{e(pl["per"])}</small>' if pl.get("per") else (f'<small>/{e(pl["period"])}</small>' if pl.get("period") else "")
+        terms = "".join(f"<li>{e(t)}</li>" for t in pl.get("terms", []))
+        terms = f'<ul class="plan__terms">{terms}</ul>' if terms else ""
         plans.append(f"""
         <div class="plan{' plan--hot' if featured else ''} reveal">
           {f'<span class="plan__badge">{e(pl["badge"])}</span>' if pl.get("badge") else ''}
           <div class="plan__top"><span class="plan__ico">{pl["code"]}</span><span class="plan__kind">{e(pl["kind"])}</span></div>
           <h3>{e(pl["name"])}</h3>
           <p class="plan__desc">{e(pl["desc"])}</p>
-          <div class="plan__price">{price_from}<b>{e(pl["price"])}</b>{period}</div>
+          <div class="plan__price">{price_from}<b>{e(pl["price"])}</b>{period}</div>{terms}
           <p class="plan__budget">{e(pl["budget"])}</p>
           <ul class="ticks">{feats}</ul>
           <a href="#book" class="btn {'btn-lime' if featured else 'btn-ghost'} btn-block">{e(pl["cta"])}</a>
@@ -339,7 +341,7 @@ def pricing(n):
     <section id="pricing" class="white">
       <div class="wrap">{head(p)}
         <ul class="facts reveal">{facts}</ul>
-        <div class="grid g3 plans">{"".join(plans)}</div>
+        <div class="grid {'g2 plans--two' if len(p["plans"]) == 2 else 'g3'} plans">{"".join(plans)}</div>
         <p class="fine reveal">{e(p["note"])}</p>
         <div class="billing">
           <div class="billing__head reveal"><span class="eyebrow">{e(p["billing_eyebrow"])}</span><h3>{e(p["billing_title"])}</h3></div>
