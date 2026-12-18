@@ -37,6 +37,9 @@
   const CAL = document.body.dataset.calendly || "";
   const withUtm = (u) => {
     const url = new URL(u);
+    // Match the site's colours and drop Calendly's cookie banner and profile details.
+    Object.entries({ hide_gdpr_banner: "1", hide_landing_page_details: "1", hide_event_type_details: "1", background_color: "ffffff", text_color: "0e1a2b", primary_color: "0b7a53" })
+      .forEach(([k, v]) => url.searchParams.set(k, v));
     utm.forEach(([k, v]) => url.searchParams.set(k, v));
     return url.toString();
   };
@@ -61,6 +64,8 @@
     loadCalendly().then((Calendly) => {
       inline.innerHTML = "";
       Calendly.initInlineWidget({ url: withUtm(inline.dataset.url), parentElement: inline });
+      const frame = $("iframe", inline);
+      if (frame) frame.title = "Booking calendar";
     }).catch(() => {
       inline.hidden = true;
       const alt = $(".alt");

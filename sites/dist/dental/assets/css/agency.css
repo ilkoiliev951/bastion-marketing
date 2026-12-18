@@ -260,9 +260,11 @@ section { padding: 96px 0; scroll-margin-top: 74px; }
 .checks li { display: flex; gap: 12px; align-items: center; color: var(--white); font-weight: 500; }
 .checks span { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 800; }
 .audit-box { padding: 18px; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--lime); }
-.audit-box__top { margin: 2px 4px 14px; font-size: 13px; font-weight: 600; color: var(--slate); }
-.cal { position: relative; min-height: 680px; border-radius: 14px; overflow: hidden; background: var(--paper); }
-.cal iframe { display: block; width: 100%; height: 680px; border: 0; }
+.audit-box p { color: var(--slate); }
+.audit-box .audit-box__top { margin: 4px 6px 12px; font: 700 18px/1.3 var(--display); color: var(--ink); }
+.cal { position: relative; min-width: 280px; height: 700px; border-radius: 14px; overflow: hidden; background: var(--white); }
+.cal iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cal .calendly-spinner { display: none; }
 .cal__loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--slate); font-size: 15px; }
 .alt { margin-top: 12px; }
 .alt summary { cursor: pointer; padding: 10px 4px; font-weight: 600; font-size: 15px; color: var(--green); }
@@ -395,6 +397,8 @@ section { padding: 96px 0; scroll-margin-top: 74px; }
   .stickycta span { font-size: 12px; color: var(--slate); }
 }
 @media (max-width: 640px) {
+  .audit-box { margin: 0 -12px; padding: 12px 8px; border-radius: 18px; box-shadow: 5px 5px 0 var(--lime); }
+  .audit-box .audit-box__top { margin: 2px 6px 10px; font-size: 16px; }
   body { font-size: 16px; }
   h1 { font-size: 40px; line-height: 1.05; }
   h2 { font-size: 32px; }
@@ -416,7 +420,7 @@ section { padding: 96px 0; scroll-margin-top: 74px; }
   .plan__desc { min-height: 0; }
   .ft-grid { grid-template-columns: 1fr; }
   .ft-bottom { flex-direction: column; }
-  .cal, .cal iframe { min-height: 640px; height: 640px; }
+  .cal { height: 760px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -4,7 +4,7 @@
   "layout": "agency",
   "hide_industries": true,
   "_calendly_note": "Your Calendly event link. While it still contains YOUR-LINK, every booking button scrolls to the form instead of opening Calendly. Change it, run python3 build.py, push.",
-  "calendly_url": "https://calendly.com/bastionmarketing-sales",
+  "calendly_url": "https://calendly.com/bastionmarketing-sales/30min",
   "title": "Bastion Marketing — Google & Meta Ads for HVAC Companies",
   "description": "Google Ads, Meta Ads, landing pages and local SEO for HVAC companies only. More AC, furnace and heat pump calls. Flat monthly fees, $0 markup on ad spend, and ad accounts you own.",
   "cta": "Book a 15-min call",
