@@ -42,7 +42,7 @@ def real(items):
 
 def hidden_anchors(n):
     """Menu anchors whose sections are empty and therefore not rendered."""
-    return {k for k in ("results", "reviews") if not real(n.get(k, {}).get("items"))}
+    return {k for k in ("reviews",) if not real(n.get(k, {}).get("items"))}
 
 
 def calendly_url(n):
@@ -227,20 +227,54 @@ def who(n):
 
 
 def results(n):
+    """Client results. Real cards come from results.items with "placeholder": false.
+    The section always renders (the menu links to it): with no real results it shows
+    what we report and the founding-client offer."""
     r = n.get("results", {})
     items = real(r.get("items"))
-    if not items:
-        return ""
-    cards = "".join(f"""
-        <div class="card case reveal">
-          <span class="tag">{e(c["tag"])}</span>
-          <h3>{e(c["client"])}</h3>
-          <ul class="ticks">{"".join(f"<li>{e(m)}</li>" for m in c["metrics"])}</ul>
-        </div>""" for c in items)
+    cards = ""
+    for c in items:
+        plats = c.get("platform", [])
+        plats = [plats] if isinstance(plats, str) else plats
+        tags = "".join(f'<span class="tag tag--{e(t.lower())}">{e(t)}</span>' for t in plats)
+        stats_ = "".join(f'<div><b>{e(x["value"])}</b><span>{e(x["label"])}</span></div>' for x in c.get("stats", [])[:3])
+        shot = ""
+        if c.get("screenshot"):
+            shot = f'<figure class="res-shot"><img src="{e(c["screenshot"])}" alt="{e(c.get("screenshot_alt", "Ads Manager screenshot"))}" loading="lazy"></figure>'
+        quote = ""
+        if c.get("quote"):
+            who_ = f'<cite>{e(c["quote_name"])}</cite>' if c.get("quote_name") else ""
+            quote = f'<blockquote class="res-quote"><p>“{e(c["quote"])}”</p>{who_}</blockquote>'
+        cards += f"""
+        <article class="card res-card reveal">
+          <div class="res-top">{tags}<span class="res-time">{e(c.get("timeframe", ""))}</span></div>
+          <p class="res-client">{e(c["client"])}</p>
+          <h3 class="res-head">{e(c["headline"])}</h3>
+          <div class="res-stats">{stats_}</div>{shot}{quote}
+        </article>"""
+    grid = f'<div class="grid g3 res-grid">{cards}</div>' if cards else ""
+    rep = r.get("report", {})
+    rep_items = "".join(f'<li><i aria-hidden="true">{x["emoji"]}</i><b>{e(x["label"])}</b><span>{e(x["text"])}</span></li>' for x in rep.get("items", []))
+    rep_html = f"""
+        <div class="res-report reveal">
+          <h3>{e(rep["title"])}</h3>
+          <ul>{rep_items}</ul>
+        </div>""" if rep_items else ""
+    fo = r.get("founding", {})
+    fo_html = ""
+    if fo.get("show", True) and fo:
+        fo_html = f"""
+        <div class="res-founding reveal">
+          <span class="res-founding__badge">{e(fo["badge"])}</span>
+          <div>
+            <h3>{fo["title"]}</h3>
+            <p>{e(fo["text"])}</p>
+          </div>
+          <a href="#book" class="btn btn-ink btn-lg">{e(fo["button"])} →</a>
+        </div>"""
     return f"""
     <section id="results">
-      <div class="wrap">{head(r)}
-        <div class="grid g3">{cards}</div>
+      <div class="wrap">{head(r)}{grid}{rep_html}{fo_html}
       </div>
     </section>"""
 

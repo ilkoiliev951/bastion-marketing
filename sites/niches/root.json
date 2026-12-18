@@ -15,7 +15,7 @@
     ],
     [
       "results",
-      "Case studies"
+      "Results"
     ],
     [
       "how",
@@ -242,22 +242,65 @@
     "subtitle": "More repair calls, install quotes and booked jobs"
   },
   "results": {
-    "eyebrow": "Case studies",
-    "title": "Real accounts. <span class=\"mark\">Real numbers.</span>",
-    "text": "Results from accounts we run, shared with our clients' permission.",
-    "_note": "PLACEHOLDERS: hidden until an item has real client results and \"placeholder\": false.",
-    "items": [
-      {
-        "tag": "[Platform · Trade]",
-        "client": "[Client type and city]",
-        "metrics": [
-          "[Real metric 1]",
-          "[Real metric 2]",
-          "[Real metric 3]"
-        ],
-        "placeholder": true
-      }
-    ]
+    "eyebrow": "Client results",
+    "title": "Client <span class=\"mark\">results</span>",
+    "text": "Real numbers from HVAC companies we run ads for, shared with their permission. We're new, so this is where those numbers will go, and here is exactly what we'll measure for you.",
+    "_how_to_add": "Add a result to \"items\" in the same format as \"_example\" below and set \"placeholder\": false. Only real, verifiable numbers. platform: \"Meta\", \"Google\" or both as a list. screenshot (an image path, e.g. assets/img/result-1.jpg), quote and quote_name are optional. Then run python3 build.py and push.",
+    "_example": {
+      "client": "HVAC company · Phoenix, AZ",
+      "headline": "47 booked jobs",
+      "stats": [
+        {
+          "value": "212",
+          "label": "leads"
+        },
+        {
+          "value": "$38",
+          "label": "cost per lead"
+        },
+        {
+          "value": "$8,050",
+          "label": "ad spend"
+        }
+      ],
+      "timeframe": "90 days",
+      "platform": [
+        "Meta"
+      ],
+      "screenshot": "assets/img/result-phoenix.jpg",
+      "screenshot_alt": "Meta Ads Manager results for the campaign",
+      "quote": "Short real quote from the owner.",
+      "quote_name": "Owner name, Company",
+      "placeholder": true
+    },
+    "items": [],
+    "report": {
+      "title": "What we report every week",
+      "items": [
+        {
+          "emoji": "💵",
+          "label": "Cost per lead",
+          "text": "What each call and form from your ads cost you"
+        },
+        {
+          "emoji": "📅",
+          "label": "Booked jobs",
+          "text": "Leads that turned into jobs on your calendar"
+        },
+        {
+          "emoji": "📈",
+          "label": "Revenue per $1 spent",
+          "text": "What came back for every dollar of ad spend"
+        }
+      ]
+    },
+    "founding": {
+      "show": true,
+      "badge": "Founding client offer",
+      "title": "We're taking our <span class=\"mark\">first 3 HVAC companies</span> at a reduced rate",
+      "text": "In exchange for a case study. Be one of them.",
+      "button": "Book a 15-min call"
+    }
   },
   "how": {
     "eyebrow": "How it works",
@@ -572,6 +615,10 @@
       {
         "title": "Company",
         "links": [
+          [
+            "Results",
+            "#results"
+          ],
           [
             "How it works",
             "#how"
