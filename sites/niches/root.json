@@ -244,7 +244,7 @@
   "results": {
     "eyebrow": "Client results",
     "title": "Client <span class=\"mark\">results</span>",
-    "text": "Real numbers from HVAC companies we run ads for, shared with their permission. We're new, so this is where those numbers will go, and here is exactly what we'll measure for you.",
+    "text": "Real numbers from HVAC campaigns we've run, shared with permission. Here is exactly what we measure for every client.",
     "_how_to_add": "Add a result to \"items\" in the same format as \"_example\" below and set \"placeholder\": false. Only real, verifiable numbers. platform: \"Meta\", \"Google\" or both as a list. screenshot (an image path, e.g. assets/img/result-1.jpg), quote and quote_name are optional. Then run python3 build.py and push.",
     "_example": {
       "client": "HVAC company · Phoenix, AZ",
@@ -296,8 +296,8 @@
     },
     "founding": {
       "show": true,
-      "badge": "Founding client offer",
-      "title": "We're taking our <span class=\"mark\">first 3 HVAC companies</span> at a reduced rate",
+      "badge": "Case-study offer",
+      "title": "We're taking our <span class=\"mark\">next 3 HVAC companies</span> at a reduced rate",
       "text": "In exchange for a case study. Be one of them.",
       "button": "Book a 15-min call"
     }
