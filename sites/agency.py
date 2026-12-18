@@ -502,7 +502,7 @@ def render_page(n, site, canonical):
     cal = calendly_url(n)
     og = img(n["og_image"], 1200)
     body = "\n".join([
-        hero(n), marquee(n), stats(n), problems(n), services(n), who(n), results(n),
+        hero(n), marquee(n), stats(n), problems(n), services(n), results(n),
         how(n), reviews(n), pricing(n), about(n), book(n, site), faq(n), final(n, site),
     ])
     return f"""<!DOCTYPE html>
